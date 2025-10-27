@@ -1,35 +1,36 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Menu, Mail, Search, TrendingUp, TrendingDown } from "lucide-react";
+import ThemeToggle from "../ThemeToggle/ThemeToggle";
 
 export default function Header() {
   return (
     <>
       {/* Top Ticker */}
-      <div className="border-b border-[#D6BEA8]/60">
+      <div className="border-b" style={{ borderColor: "var(--color-border)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-3 text-xs sm:text-sm md:justify-between">
             <div className="flex items-center justify-center gap-2 md:justify-start">
-              <span className="text-[#1A1A1A]/60">Active Currencies</span>
-              <span className="font-medium text-[#1A1A1A]">19305</span>
+              <span style={{ color: "var(--color-text-secondary)" }}>Active Currencies</span>
+              <span className="font-medium" style={{ color: "var(--color-text)" }}>19305</span>
               <TrendingUp className="h-3.5 w-3.5 text-green-600" />
             </div>
-            <div className="hidden h-4 w-px bg-[#D6BEA8]/60 md:block"></div>
+            <div className="hidden h-4 w-px md:block" style={{ backgroundColor: "var(--color-border)" }}></div>
             <div className="flex items-center justify-center gap-2 md:justify-start">
-              <span className="text-[#1A1A1A]/60">Market Cap</span>
-              <span className="font-medium text-[#1A1A1A]">$3,751,695,779,906.20</span>
+              <span style={{ color: "var(--color-text-secondary)" }}>Market Cap</span>
+              <span className="font-medium" style={{ color: "var(--color-text)" }}>$3,751,695,779,906.20</span>
               <TrendingUp className="h-3.5 w-3.5 text-green-600" />
             </div>
-            <div className="hidden h-4 w-px bg-[#D6BEA8]/60 md:block"></div>
+            <div className="hidden h-4 w-px md:block" style={{ backgroundColor: "var(--color-border)" }}></div>
             <div className="flex items-center justify-center gap-2 md:justify-start">
-              <span className="text-[#1A1A1A]/60">Bitcoin Share</span>
-              <span className="font-medium text-[#1A1A1A]">57.60%</span>
+              <span style={{ color: "var(--color-text-secondary)" }}>Bitcoin Share</span>
+              <span className="font-medium" style={{ color: "var(--color-text)" }}>57.60%</span>
               <TrendingUp className="h-3.5 w-3.5 text-green-600" />
             </div>
-            <div className="hidden h-4 w-px bg-[#D6BEA8]/60 md:block"></div>
+            <div className="hidden h-4 w-px md:block" style={{ backgroundColor: "var(--color-border)" }}></div>
             <div className="flex items-center justify-center gap-2 md:justify-start">
-              <span className="text-[#1A1A1A]/60">24h Market Cap Change</span>
-              <span className="font-medium text-[#1A1A1A]">$-4.26</span>
+              <span style={{ color: "var(--color-text-secondary)" }}>24h Market Cap Change</span>
+              <span className="font-medium" style={{ color: "var(--color-text)" }}>$-4.26</span>
               <TrendingDown className="h-3.5 w-3.5 text-red-600" />
             </div>
           </div>
@@ -37,12 +38,12 @@ export default function Header() {
       </div>
 
       {/* Header / Nav */}
-      <header className="sticky top-0 z-30 border-b border-[#D6BEA8]/60 bg-[#FAECE1]/90 backdrop-blur-md">
+      <header className="sticky top-0 z-30 border-b backdrop-blur-md" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)" }}>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between py-4">
             <div className="flex items-center gap-3">
-              <button className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/70 shadow-sm md:hidden">
-                <Menu className="h-5 w-5 text-[#D98C45]" />
+              <button className="inline-flex h-9 w-9 items-center justify-center rounded-md border shadow-sm md:hidden" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
+                <Menu className="h-5 w-5" style={{ color: "var(--color-primary)" }} />
               </button>
               <Link to="/" className="flex items-center gap-2">
                 <img src="/coinsea-logo.svg" alt="Coinsea" className="h-8" />
@@ -50,33 +51,34 @@ export default function Header() {
             </div>
 
             <nav className="hidden items-center gap-6 md:flex">
-              <Link className="font-medium text-[#1A1A1A] hover:text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "16px", color: "#1A1A1A" }} to="#">
+              <Link className="font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "16px", color: "var(--color-text)" }} to="#">
                 News
               </Link>
-              <Link className="font-medium text-[#1A1A1A] hover:text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "16px", color: "#1A1A1A" }} to="#">
+              <Link className="font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "16px", color: "var(--color-text)" }} to="#">
                 Markets
               </Link>
-              <Link className="font-medium text-[#1A1A1A] hover:text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "16px", color: "#1A1A1A" }} to="#">
+              <Link className="font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "16px", color: "var(--color-text)" }} to="#">
                 Predictions
               </Link>
-              <Link className="font-medium text-[#1A1A1A] hover:text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "16px", color: "#1A1A1A" }} to="#">
+              <Link className="font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "16px", color: "var(--color-text)" }} to="#">
                 Guides
               </Link>
-              <Link className="font-medium text-[#1A1A1A] hover:text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "16px", color: "#1A1A1A" }} to="#">
+              <Link className="font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "16px", color: "var(--color-text)" }} to="#">
                 Newsletter
               </Link>
-              <Link className="font-medium text-[#1A1A1A] hover:text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "16px", color: "#1A1A1A" }} to="#">
+              <Link className="font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "16px", color: "var(--color-text)" }} to="#">
                 Podcast
               </Link>
             </nav>
 
             <div className="flex items-center gap-2">
-              <button className="hidden items-center gap-2 rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/70 px-3 py-2 text-sm font-medium shadow-sm md:inline-flex">
-                <Mail className="h-4 w-4 text-[#D98C45]" />
+              <button className="hidden items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium shadow-sm md:inline-flex" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
+                <Mail className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
                 Subscribe
               </button>
-              <button className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/70 shadow-sm">
-                <Search className="h-5 w-5 text-[#D98C45]" />
+              <ThemeToggle />
+              <button className="inline-flex h-9 w-9 items-center justify-center rounded-md border shadow-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
+                <Search className="h-5 w-5" style={{ color: "var(--color-primary)" }} />
               </button>
             </div>
           </div>

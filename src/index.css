@@ -1,21 +1,38 @@
 @import "tailwindcss";
 
 :root {
+  /* Light mode colors */
   --color-heading: #1a1a1a;
   --color-heading-hover: #ad4409;
   --color-primary: #d98c45;
   --color-background: #faece1;
   --color-card: #fdebda;
+  --color-card-alt: #fef8f2;
   --color-text: #1a1a1a;
+  --color-text-secondary: #4a4a4a;
   --color-border: #d6bea8;
   --font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+[data-theme="dark"] {
+  /* Dark mode colors */
+  --color-heading: #f5f5f5;
+  --color-heading-hover: #f4a261;
+  --color-primary: #e9a05f;
+  --color-background: #1a1a1a;
+  --color-card: #252525;
+  --color-card-alt: #2d2d2d;
+  --color-text: #e0e0e0;
+  --color-text-secondary: #b0b0b0;
+  --color-border: #3d3d3d;
 }
 
 *,
 *::before,
 *::after {
   border-radius: 0 !important;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
 
 html {

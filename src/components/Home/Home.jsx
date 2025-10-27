@@ -11,7 +11,7 @@ import Newsletter from "../Newsletter/Newsletter";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#FAECE1] text-[#1A1A1A]">
+    <div className="min-h-screen" style={{ backgroundColor: "var(--color-background)", color: "var(--color-text)" }}>
       <main>
         <FeaturedRail />
         <SectionSeparator />
