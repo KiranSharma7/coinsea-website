@@ -20,7 +20,7 @@ export default function FeaturedRail() {
     <section>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="py-5">
-          <h2 className="mb-3 text-sm font-medium text-[#1A1A1A]" style={{ fontFamily: "'Inter','Space Grotesk',system-ui,sans-serif" }}>
+          <h2 className="mb-3 text-sm font-medium" style={{ fontFamily: "'Inter','Space Grotesk',system-ui,sans-serif", color: "var(--color-text)" }}>
             Featured
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -28,7 +28,8 @@ export default function FeaturedRail() {
               <Link
                 key={post._id || index}
                 to={`/article/${post.slug}`}
-                className="group flex items-start gap-3 bg-[#FFF5ED] p-4 transition hover:-translate-y-0.5"
+                className="group flex items-start gap-3 p-4 transition hover:-translate-y-0.5"
+                style={{ backgroundColor: "var(--color-card-alt)" }}
               >
                 <img
                   loading="lazy"
@@ -37,10 +38,10 @@ export default function FeaturedRail() {
                   className="h-24 w-24 flex-shrink-0 rounded-md object-cover"
                 />
                 <div className="flex-1">
-                  <span className="mb-2 inline-block text-xs font-medium uppercase text-[#AD4409]">
+                  <span className="mb-2 inline-block text-xs font-medium uppercase" style={{ color: "var(--color-heading-hover)" }}>
                     {resolveCategory(post.category, index + 8)}
                   </span>
-                  <h3 className="line-clamp-3 font-medium text-[#1A1A1A] transition-colors group-hover:!text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "22px" }}>
+                  <h3 className="line-clamp-3 font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "22px", color: "var(--color-text)" }}>
                     {post.title}
                   </h3>
                 </div>

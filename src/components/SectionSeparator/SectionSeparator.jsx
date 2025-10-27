@@ -12,10 +12,11 @@ export default function SectionSeparator() {
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
           className="block"
+          style={{ color: "var(--color-border)" }}
         >
-          <line y1="0.5" x2="1400" y2="0.5" stroke="#D6BEA8"></line>
-          <line x1="20" y1="4.5" x2="1380" y2="4.5" stroke="#D6BEA8"></line>
-          <line x1="40" y1="8.5" x2="1360" y2="8.5" stroke="#D6BEA8"></line>
+          <line y1="0.5" x2="1400" y2="0.5" stroke="currentColor"></line>
+          <line x1="20" y1="4.5" x2="1380" y2="4.5" stroke="currentColor"></line>
+          <line x1="40" y1="8.5" x2="1360" y2="8.5" stroke="currentColor"></line>
         </svg>
       </div>
     </div>

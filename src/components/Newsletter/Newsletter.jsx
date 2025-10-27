@@ -4,7 +4,7 @@ export default function Newsletter() {
   return (
     <section aria-label="Newsletter" className="py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="overflow-hidden bg-[#D98C45] p-12 sm:p-16">
+        <div className="overflow-hidden p-12 sm:p-16" style={{ backgroundColor: "var(--color-primary)" }}>
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2">
             <div>
               <span
@@ -40,7 +40,7 @@ export default function Newsletter() {
                   />
                 </div>
               </div>
-              <button type="submit" className="w-full bg-white py-4 text-center text-lg font-semibold text-[#D98C45] transition hover:bg-white/95">
+              <button type="submit" className="w-full bg-white py-4 text-center text-lg font-semibold transition hover:bg-white/95" style={{ color: "var(--color-primary)" }}>
                 Subscribe now
               </button>
             </form>

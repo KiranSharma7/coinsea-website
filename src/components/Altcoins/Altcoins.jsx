@@ -20,24 +20,24 @@ export default function Altcoins() {
   return (
     <section className="py-8 sm:py-10">
       <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
-        <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}>
+        <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
           Altcoins
         </h2>
 
         {/* Hero Story */}
-        <div className="max-w-[1160px] overflow-hidden border border-[#D6BEA8]/70 bg-[#FDEBDA]/70">
+        <div className="max-w-[1160px] overflow-hidden border" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
           <div className="grid md:grid-cols-[1.4fr_1fr]">
             <div className="flex flex-col items-center justify-center p-6 md:p-8">
               <div className="space-y-4">
-                <div className="flex items-center gap-3 text-xs font-medium text-[#AD4409]">
+                <div className="flex items-center gap-3 text-xs font-medium" style={{ color: "var(--color-heading-hover)" }}>
                   <span>{resolveCategory(heroArticle.category, 5)}</span>
-                  <span className="h-1 w-1 rounded-full bg-[#AD4409]"></span>
+                  <span className="h-1 w-1 rounded-full" style={{ backgroundColor: "var(--color-heading-hover)" }}></span>
                   <span>{heroArticle.publishedAt || "24 mins ago"}</span>
                 </div>
                 <Link to={`/article/${heroArticle.slug}`} className="group block">
                   <h2
-                    className="text-3xl font-semibold leading-tight text-[#1A1A1A] transition-colors group-hover:!text-[#AD4409] sm:text-4xl"
-                    style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}
+                    className="text-3xl font-semibold leading-tight transition-colors sm:text-4xl"
+                    style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}
                   >
                     {heroArticle.title || "'Next era of DeFi begins': Inside Aave and Maple's new alliance"}
                   </h2>
@@ -61,7 +61,8 @@ export default function Altcoins() {
             <Link
               key={article._id || index}
               to={`/article/${article.slug}`}
-              className="group flex gap-4 rounded-lg border border-[#D6BEA8]/70 bg-[#FFF5ED] p-4 transition hover:-translate-y-1 hover:shadow-md"
+              className="group flex gap-4 rounded-lg border p-4 transition hover:-translate-y-1 hover:shadow-md"
+              style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}
             >
               <img
                 loading="lazy"
@@ -71,12 +72,12 @@ export default function Altcoins() {
               />
               <div className="flex flex-col">
                 <h3
-                  className="line-clamp-3 text-lg font-medium leading-snug text-[#1A1A1A] transition-colors group-hover:!text-[#AD4409]"
-                  style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}
+                  className="line-clamp-3 text-lg font-medium leading-snug transition-colors"
+                  style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}
                 >
                   {article.title}
                 </h3>
-                <div className="mt-auto flex items-center gap-3 pt-4 text-xs font-medium text-[#AD4409]">
+                <div className="mt-auto flex items-center gap-3 pt-4 text-xs font-medium" style={{ color: "var(--color-heading-hover)" }}>
                   <span>{resolveCategory(article.category, index + 9)}</span>
                   <span>{article.publishedAt || `${5 + index} hours ago`}</span>
                 </div>

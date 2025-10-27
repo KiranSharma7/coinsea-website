@@ -27,7 +27,7 @@ export default function OurProducts() {
   return (
     <section className="py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <h2 className="mb-8 text-center text-3xl font-bold text-[#1A1A1A]" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}>
+        <h2 className="mb-8 text-center text-3xl font-bold" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
           Our Products
         </h2>
 
@@ -35,15 +35,15 @@ export default function OurProducts() {
           {products.map((product, index) => {
             const Icon = product.icon;
             return (
-              <div key={index} className="flex flex-col bg-white p-8 shadow-sm">
+              <div key={index} className="flex flex-col p-8 shadow-sm" style={{ backgroundColor: "var(--color-card)" }}>
                 <div className="mb-4">
-                  <Icon className="h-10 w-10 text-[#D98C45]" />
+                  <Icon className="h-10 w-10" style={{ color: "var(--color-primary)" }} />
                 </div>
-                <h3 className="mb-3 text-xl font-bold text-[#1A1A1A]" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}>
+                <h3 className="mb-3 text-xl font-bold" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
                   {product.title}
                 </h3>
-                <p className="mb-6 flex-1 text-sm text-[#4A4A4A]">{product.description}</p>
-                <Link to={product.link} className="inline-flex items-center gap-2 bg-[#D98C45] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90">
+                <p className="mb-6 flex-1 text-sm" style={{ color: "var(--color-text-secondary)" }}>{product.description}</p>
+                <Link to={product.link} className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90" style={{ backgroundColor: "var(--color-primary)" }}>
                   Launch
                   <ArrowRight className="h-4 w-4" />
                 </Link>

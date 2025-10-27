@@ -167,10 +167,10 @@ export default function MarketOverview() {
     <section>
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <div className="mb-5 flex items-center justify-between">
-          <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}>
+          <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
             Market Overview
           </h2>
-          <Link to="#" className="inline-flex items-center gap-2 text-sm font-medium text-[#D98C45] hover:underline">
+          <Link to="#" className="inline-flex items-center gap-2 text-sm font-medium hover:underline" style={{ color: "var(--color-primary)" }}>
             View all markets
             <ArrowRight className="h-4 w-4" />
           </Link>
@@ -179,17 +179,17 @@ export default function MarketOverview() {
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Movers Table */}
           <div className="lg:col-span-7">
-            <div className="overflow-hidden rounded-xl border border-[#D6BEA8]/70 bg-[#FDEBDA]/70 shadow-sm">
-              <div className="border-b border-[#D6BEA8]/60 px-4 py-3">
-                <div className="flex items-center gap-2 text-sm">
-                  <Zap className="h-4 w-4 text-[#D98C45]" />
+            <div className="overflow-hidden rounded-xl border shadow-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
+              <div className="border-b px-4 py-3" style={{ borderColor: "var(--color-border)" }}>
+                <div className="flex items-center gap-2 text-sm" style={{ color: "var(--color-text)" }}>
+                  <Zap className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
                   Top movers (24h)
                 </div>
               </div>
               <div className="overflow-x-auto">
-                <table className="min-w-full divide-y divide-[#D6BEA8]/60 text-sm">
-                  <thead className="bg-[#FAECE1]/60">
-                    <tr className="text-left text-xs text-[#1A1A1A]">
+                <table className="min-w-full divide-y text-sm" style={{ borderColor: "var(--color-border)" }}>
+                  <thead style={{ backgroundColor: "var(--color-card-alt)" }}>
+                    <tr className="text-left text-xs" style={{ color: "var(--color-text)" }}>
                       <th className="px-4 py-3 font-medium">Asset</th>
                       <th className="px-4 py-3 font-medium">Price</th>
                       <th className="px-4 py-3 font-medium">24h</th>
@@ -198,19 +198,19 @@ export default function MarketOverview() {
                       <th className="px-4 py-3 font-medium text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#D6BEA8]/50 bg-[#FDEBDA]/60">
+                  <tbody className="divide-y" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
                     {marketData.map((asset, index) => (
-                      <tr key={asset.symbol} className="hover:bg-[#FAECE1]/50">
+                      <tr key={asset.symbol} className="transition-colors" style={{ backgroundColor: "var(--color-card)" }}>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
                             <img alt={asset.name} src={asset.image} className="h-6 w-6 rounded object-cover" />
                             <div>
-                              <div className="font-medium">{asset.name}</div>
-                              <div className="text-xs text-[#1A1A1A]">{asset.symbol}</div>
+                              <div className="font-medium" style={{ color: "var(--color-text)" }}>{asset.name}</div>
+                              <div className="text-xs" style={{ color: "var(--color-text-secondary)" }}>{asset.symbol}</div>
                             </div>
                           </div>
                         </td>
-                        <td className="px-4 py-3">{asset.price}</td>
+                        <td className="px-4 py-3" style={{ color: "var(--color-text)" }}>{asset.price}</td>
                         <td className="px-4 py-3">
                           <span
                             className={`inline-flex items-center gap-1 rounded px-2 py-0.5 text-xs font-medium ${
@@ -259,7 +259,7 @@ export default function MarketOverview() {
                           </div>
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <button className="inline-flex items-center gap-1 rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 px-2.5 py-1.5 text-xs font-medium text-[#AD4409] shadow-sm hover:bg-[#FAECE1]">
+                          <button className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}>
                             Trade
                           </button>
                         </td>
@@ -273,8 +273,8 @@ export default function MarketOverview() {
 
           {/* Chart Card */}
           <div className="lg:col-span-5">
-            <div className="h-full overflow-hidden rounded-xl border border-[#D6BEA8]/70 bg-[#FDEBDA]/70 shadow-sm">
-              <div className="flex items-center justify-between border-b border-[#D6BEA8]/60 px-4 py-3">
+            <div className="h-full overflow-hidden rounded-xl border shadow-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
+              <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: "var(--color-border)" }}>
                 <div className="flex items-center gap-2">
                   <img
                     src="https://images.unsplash.com/photo-1621416894569-0f39fdd4b605?q=80&w=60&auto=format&fit=crop"
@@ -282,14 +282,14 @@ export default function MarketOverview() {
                     className="h-6 w-6 rounded object-cover"
                   />
                   <div>
-                    <div className="text-sm font-semibold">BTC / USD</div>
-                    <div className="text-xs text-[#1A1A1A]">Live snapshot (simulated)</div>
+                    <div className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>BTC / USD</div>
+                    <div className="text-xs" style={{ color: "var(--color-text-secondary)" }}>Live snapshot (simulated)</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button className="rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 px-2 py-1 text-xs font-medium">1D</button>
-                  <button className="rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 px-2 py-1 text-xs font-medium">1W</button>
-                  <button className="rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 px-2 py-1 text-xs font-medium">1M</button>
+                  <button className="rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1D</button>
+                  <button className="rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1W</button>
+                  <button className="rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1M</button>
                 </div>
               </div>
               <div className="p-4">
