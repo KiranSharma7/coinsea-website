@@ -36,7 +36,7 @@ export default function Altcoins() {
                 </div>
                 <Link to={`/article/${heroArticle.slug}`} className="group block">
                   <h2
-                    className="text-3xl font-semibold leading-tight transition-colors sm:text-4xl"
+                    className="text-3xl font-semibold leading-tight transition-colors group-hover:!text-[var(--color-heading-hover)] sm:text-4xl"
                     style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}
                   >
                     {heroArticle.title || "'Next era of DeFi begins': Inside Aave and Maple's new alliance"}
@@ -72,7 +72,7 @@ export default function Altcoins() {
               />
               <div className="flex flex-col">
                 <h3
-                  className="line-clamp-3 text-lg font-medium leading-snug transition-colors"
+                  className="line-clamp-3 text-lg font-medium leading-snug transition-colors group-hover:!text-[var(--color-heading-hover)]"
                   style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}
                 >
                   {article.title}

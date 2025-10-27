@@ -45,7 +45,7 @@ export default function Header() {
               <button className="inline-flex h-9 w-9 items-center justify-center rounded-md border shadow-sm md:hidden" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
                 <Menu className="h-5 w-5" style={{ color: "var(--color-primary)" }} />
               </button>
-              <Link to="/" className="flex items-center gap-2">
+              <Link to="/" className="flex items-center gap-2" style={{ color: "var(--color-text)" }}>
                 <img src="/coinsea-logo.svg" alt="Coinsea" className="h-8" />
               </Link>
             </div>

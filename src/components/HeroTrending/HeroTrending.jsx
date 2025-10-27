@@ -38,12 +38,12 @@ export default function HeroTrending() {
                     <LineChart className="h-3.5 w-3.5" />
                     {resolveCategory(heroArticle.category, 6)}
                   </span>
-                  <span
-                    className="text-2xl font-semibold leading-tight tracking-tight text-white sm:text-3xl"
+                  <h2
+                    className="text-2xl font-semibold leading-tight tracking-tight text-white transition-colors group-hover:opacity-90 sm:text-3xl"
                     style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}
                   >
                     {heroArticle.title}
-                  </span>
+                  </h2>
                   <p className="mt-2 text-sm text-white">
                     {heroArticle.excerpt || heroArticle.description}
                   </p>
@@ -66,7 +66,7 @@ export default function HeroTrending() {
                       {resolveCategory(post.category, index === 0 ? 4 : 3)}
                     </div>
                     <h3
-                      className="line-clamp-3 text-base font-semibold leading-snug tracking-tight transition-colors"
+                      className="line-clamp-3 text-base font-semibold leading-snug tracking-tight transition-colors group-hover:!text-[var(--color-heading-hover)]"
                       style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}
                     >
                       {post.title}
@@ -97,7 +97,7 @@ export default function HeroTrending() {
                     <li key={post._id || index} className="flex items-start gap-3">
                       <span className="mt-0.5 inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-semibold" style={{ backgroundColor: "var(--color-card-alt)", color: "var(--color-primary)" }}>{index + 1}</span>
                       <Link to={`/article/${post.slug}`} className="group flex-1">
-                        <p className="line-clamp-1 text-sm font-medium leading-snug transition-colors" style={{ color: "var(--color-text)" }}>{post.title}</p>
+                        <p className="line-clamp-1 text-sm font-medium leading-snug transition-colors group-hover:!text-[var(--color-heading-hover)]" style={{ color: "var(--color-text)" }}>{post.title}</p>
                         <div className="mt-1 text-xs" style={{ color: "var(--color-text-secondary)" }}>{post.views || "N/A"} readers</div>
                       </Link>
                     </li>

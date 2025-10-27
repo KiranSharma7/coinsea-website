@@ -41,7 +41,7 @@ export default function FeaturedRail() {
                   <span className="mb-2 inline-block text-xs font-medium uppercase" style={{ color: "var(--color-heading-hover)" }}>
                     {resolveCategory(post.category, index + 8)}
                   </span>
-                  <h3 className="line-clamp-3 font-medium transition-colors" style={{ fontSize: "16px", lineHeight: "22px", color: "var(--color-text)" }}>
+                  <h3 className="line-clamp-3 font-medium transition-colors group-hover:!text-[var(--color-heading-hover)]" style={{ fontSize: "16px", lineHeight: "22px", color: "var(--color-text)" }}>
                     {post.title}
                   </h3>
                 </div>

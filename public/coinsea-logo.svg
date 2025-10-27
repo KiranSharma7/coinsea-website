@@ -1,18 +1,18 @@
-<svg width="160" height="48" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="160" height="48" viewBox="0 0 160 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="coinsea-logo">
   <!-- Decorative waves in background -->
-  <path d="M2 18C4 14 6 14 8 18C10 22 12 22 14 18C16 14 18 14 20 18" stroke="#D98C45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.4"/>
-  <path d="M2 28C4 24 6 24 8 28C10 32 12 32 14 28C16 24 18 24 20 28" stroke="#D98C45" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.25"/>
+  <path d="M2 18C4 14 6 14 8 18C10 22 12 22 14 18C16 14 18 14 20 18" stroke="#E9A05F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.4"/>
+  <path d="M2 28C4 24 6 24 8 28C10 32 12 32 14 28C16 24 18 24 20 28" stroke="#E9A05F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.25"/>
 
   <!-- Main coin design -->
-  <circle cx="36" cy="24" r="14" fill="#D98C45"/>
-  <circle cx="36" cy="24" r="11" fill="none" stroke="#FAECE1" stroke-width="2"/>
+  <circle cx="36" cy="24" r="14" fill="#E9A05F"/>
+  <circle cx="36" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="2" opacity="0.3"/>
 
   <!-- C letter inside coin -->
   <path d="M40 17C38.5 16 36.5 15.5 34.5 16C32 16.5 30 18.5 29.5 21C29 23.5 29.5 26 31.5 27.5C33 28.5 35 29 37 28.5C38.5 28 39.5 27 40 25.5"
-        stroke="#FAECE1" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.4"/>
 
-  <circle cx="36" cy="24" r="3.5" fill="#AD4409"/>
+  <circle cx="36" cy="24" r="3.5" fill="#fff"/>
 
   <!-- Text: COINSEA with better spacing -->
-  <text x="58" y="30" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="600" fill="#1A1A1A" letter-spacing="0.5">COINSEA</text>
+  <text x="58" y="30" font-family="Space Grotesk, Inter, sans-serif" font-size="20" font-weight="600" fill="currentColor" letter-spacing="0.5">COINSEA</text>
 </svg>
