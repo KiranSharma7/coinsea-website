@@ -1,0 +1,54 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { getPosts } from "../../../api/client";
+import { resolveCategory } from "../../utils/cryptoCategories";
+
+export default function FeaturedRail() {
+  const { data, isLoading, error } = useQuery({
+    queryKey: ["posts-featured"],
+    queryFn: () => getPosts(1),
+  });
+
+  if (isLoading) return <p className="p-6 text-center">Loading featured articles...</p>;
+  if (error) return <p className="p-6 text-center text-red-500">Error loading featured articles</p>;
+
+  const articles = data?.articles || [];
+  const displayArticles = articles.slice(0, 4);
+
+  return (
+    <section>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="py-5">
+          <h2 className="mb-3 text-sm font-medium text-[#1A1A1A]" style={{ fontFamily: "'Inter','Space Grotesk',system-ui,sans-serif" }}>
+            Featured
+          </h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {displayArticles.map((post, index) => (
+              <Link
+                key={post._id || index}
+                to={`/article/${post.slug}`}
+                className="group flex items-start gap-3 bg-[#FFF5ED] p-4 transition hover:-translate-y-0.5"
+              >
+                <img
+                  loading="lazy"
+                  src={post.featuredImage || `https://images.unsplash.com/photo-${1524140519615 + index}?auto=format&fit=crop&w=900&q=80`}
+                  alt={post.title}
+                  className="h-24 w-24 flex-shrink-0 rounded-md object-cover"
+                />
+                <div className="flex-1">
+                  <span className="mb-2 inline-block text-xs font-medium uppercase text-[#AD4409]">
+                    {resolveCategory(post.category, index + 8)}
+                  </span>
+                  <h3 className="line-clamp-3 font-medium text-[#1A1A1A] transition-colors group-hover:!text-[#AD4409]" style={{ fontSize: "16px", lineHeight: "22px" }}>
+                    {post.title}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
