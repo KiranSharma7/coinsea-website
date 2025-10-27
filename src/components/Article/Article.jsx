@@ -53,47 +53,50 @@ export default function Article() {
   console.log('Has excerpt?', !!article.excerpt);
 
   return (
-    <div className="min-h-screen bg-[#FAECE1] text-[#1A1A1A]">
+    <div className="min-h-screen" style={{ backgroundColor: "var(--color-background)", color: "var(--color-text)" }}>
       <main>
         {/* Article Hero */}
-        <section className="border-b border-[#D6BEA8]/70 bg-[#FDEBDA]/40">
+        <section className="border-b" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
           <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <nav aria-label="Breadcrumb">
-                <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#AD4409]">
+                <ol className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-heading-hover)" }}>
                   <li>
-                    <Link to="/" className="inline-flex items-center gap-1 hover:text-[#1A1A1A]">
+                    <Link to="/" className="inline-flex items-center gap-1 transition-colors">
                       <Home className="h-3.5 w-3.5" />
                       Home
                     </Link>
                   </li>
-                  <li className="h-3 w-px bg-[#D6BEA8]/70"></li>
+                  <li className="h-3 w-px" style={{ backgroundColor: "var(--color-border)" }}></li>
                   <li>
-                    <Link to="#" className="hover:text-[#1A1A1A]">
+                    <Link to="#" className="transition-colors">
                       {articleCategory}
                     </Link>
                   </li>
-                  <li className="h-3 w-px bg-[#D6BEA8]/70"></li>
-                  <li className="text-[#AD4409]">Blockchain</li>
+                  <li className="h-3 w-px" style={{ backgroundColor: "var(--color-border)" }}></li>
+                  <li>Blockchain</li>
                 </ol>
               </nav>
-              <div className="flex items-center gap-2 text-xs font-medium text-[#AD4409]">
-                <span className="rounded-full border border-[#D6BEA8]/70 bg-[#FAECE1]/80 px-3 py-1">Share</span>
+              <div className="flex items-center gap-2 text-xs font-medium" style={{ color: "var(--color-heading-hover)" }}>
+                <span className="rounded-full border px-3 py-1" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}>Share</span>
                 <button
                   aria-label="Share on X"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 text-[#AD4409] transition hover:-translate-y-0.5 hover:shadow-sm"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border transition hover:-translate-y-0.5 hover:shadow-sm"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}
                 >
                   <Twitter className="h-4 w-4" />
                 </button>
                 <button
                   aria-label="Share on LinkedIn"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 text-[#AD4409] transition hover:-translate-y-0.5 hover:shadow-sm"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border transition hover:-translate-y-0.5 hover:shadow-sm"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}
                 >
                   <Linkedin className="h-4 w-4" />
                 </button>
                 <button
                   aria-label="Copy link"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 text-[#AD4409] transition hover:-translate-y-0.5 hover:shadow-sm"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-md border transition hover:-translate-y-0.5 hover:shadow-sm"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}
                 >
                   <LinkIcon className="h-4 w-4" />
                 </button>
@@ -101,23 +104,23 @@ export default function Article() {
             </div>
 
             <div className="space-y-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D6BEA8]/70 bg-[#FAECE1]/80 px-3 py-1 text-xs font-medium text-[#AD4409]">
+              <span className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}>
                 <Sparkles className="h-3.5 w-3.5" />
                 {articleCategory}
               </span>
               <h1
-                className="text-3xl font-semibold leading-tight tracking-tight text-[#1A1A1A] sm:text-4xl lg:text-5xl"
-                style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}
+                className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl"
+                style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}
               >
                 {article.title || "'Next era of DeFi begins': Inside Aave and Maple's new alliance"}
               </h1>
-              <p className="max-w-3xl text-base leading-relaxed text-[#1A1A1A]/90 sm:text-lg">
+              <p className="max-w-3xl text-base leading-relaxed sm:text-lg" style={{ color: "var(--color-text-secondary)" }}>
                 {article.excerpt || article.description || "Comprehensive analysis of the latest developments in decentralized finance."}
               </p>
             </div>
 
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#AD4409]">
+              <div className="flex flex-wrap items-center gap-4 text-xs font-medium" style={{ color: "var(--color-heading-hover)" }}>
                 <div className="flex items-center gap-2">
                   <Calendar className="h-3.5 w-3.5" />
                   <time dateTime={article.publishedAt}>{article.publishedAt || "Apr 24, 2025"}</time>
@@ -128,23 +131,23 @@ export default function Article() {
                 </div>
               </div>
               <div className="flex items-center gap-3 text-xs">
-                <span className="rounded-full border border-[#D6BEA8]/70 bg-[#FAECE1]/80 px-3 py-1 font-medium text-[#AD4409]">Sponsored by</span>
-                <div className="inline-flex items-center gap-2 rounded-md border border-[#D6BEA8]/70 bg-[#FDEBDA]/80 px-3 py-2 text-[#1A1A1A]">
-                  <span className="h-3 w-3 rounded-full bg-[#D98C45]"></span>
+                <span className="rounded-full border px-3 py-1 font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}>Sponsored by</span>
+                <div className="inline-flex items-center gap-2 rounded-md border px-3 py-2" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>
+                  <span className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--color-primary)" }}></span>
                   Axiom Digital
                 </div>
               </div>
             </div>
 
-            <figure className="overflow-hidden rounded-2xl border border-[#D6BEA8]/70 bg-[#FDEBDA]/60 shadow-sm">
+            <figure className="overflow-hidden rounded-2xl border shadow-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
               <img
                 src={article.featuredImage || "https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&w=900&q=80"}
                 alt={article.title}
                 className="h-full w-full max-h-[540px] object-cover"
               />
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs text-[#1A1A1A]/70">
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs" style={{ color: "var(--color-text-secondary)" }}>
                 <span>Featured image for this article.</span>
-                <span className="inline-flex items-center gap-1 text-[#AD4409]">
+                <span className="inline-flex items-center gap-1" style={{ color: "var(--color-heading-hover)" }}>
                   <Camera className="h-3.5 w-3.5" />
                   Photo
                 </span>
@@ -157,9 +160,9 @@ export default function Article() {
         <section>
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-[1.85fr_1fr]">
-              <article className="prose prose-lg max-w-none space-y-8 text-base leading-relaxed text-[#1A1A1A]/90 sm:text-lg">
+              <article className="prose prose-lg max-w-none space-y-8 text-base leading-relaxed sm:text-lg" style={{ color: "var(--color-text-secondary)" }}>
                 {article.excerpt && (
-                  <p className="text-xl font-medium leading-relaxed text-[#1A1A1A]">{article.excerpt}</p>
+                  <p className="text-xl font-medium leading-relaxed" style={{ color: "var(--color-text)" }}>{article.excerpt}</p>
                 )}
 
                 {article.content ? (
@@ -170,13 +173,13 @@ export default function Article() {
                 ) : article.excerpt ? (
                   <div>
                     <p>{article.excerpt}</p>
-                    <p className="italic text-[#1A1A1A]/70">Full article content is being processed and will be available soon.</p>
+                    <p className="italic" style={{ color: "var(--color-text-secondary)" }}>Full article content is being processed and will be available soon.</p>
                   </div>
                 ) : (
                   <div>
-                    <p className="text-[#1A1A1A]/70">This article is currently being processed. Please check back soon for the full content.</p>
-                    <details className="mt-4 rounded-lg border border-[#D6BEA8]/70 bg-[#FDEBDA]/40 p-4 text-sm">
-                      <summary className="cursor-pointer font-semibold text-[#AD4409]">Debug: View API Response</summary>
+                    <p style={{ color: "var(--color-text-secondary)" }}>This article is currently being processed. Please check back soon for the full content.</p>
+                    <details className="mt-4 rounded-lg border p-4 text-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
+                      <summary className="cursor-pointer font-semibold" style={{ color: "var(--color-heading-hover)" }}>Debug: View API Response</summary>
                       <pre className="mt-2 overflow-auto text-xs">{JSON.stringify(article, null, 2)}</pre>
                     </details>
                   </div>
@@ -184,29 +187,29 @@ export default function Article() {
               </article>
 
               <aside className="space-y-6">
-                <div className="overflow-hidden rounded-2xl border border-[#D6BEA8]/70 bg-[#FDEBDA]/70 shadow-sm">
-                  <div className="border-b border-[#D6BEA8]/70 bg-[#FFF5ED]/70 px-4 py-3 text-xs font-medium uppercase tracking-wide text-[#AD4409]">
+                <div className="overflow-hidden rounded-2xl border shadow-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
+                  <div className="border-b px-4 py-3 text-xs font-medium uppercase tracking-wide" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}>
                     Analyst dashboard
                   </div>
-                  <dl className="divide-y divide-[#D6BEA8]/50">
+                  <dl className="divide-y" style={{ borderColor: "var(--color-border)" }}>
                     <div className="flex items-center justify-between px-4 py-3">
-                      <dt className="text-sm text-[#1A1A1A]/70">MAPL price</dt>
-                      <dd className="text-sm font-semibold text-[#1A1A1A]">$18.42</dd>
+                      <dt className="text-sm" style={{ color: "var(--color-text-secondary)" }}>MAPL price</dt>
+                      <dd className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>$18.42</dd>
                     </div>
                     <div className="flex items-center justify-between px-4 py-3">
-                      <dt className="text-sm text-[#1A1A1A]/70">24h change</dt>
+                      <dt className="text-sm" style={{ color: "var(--color-text-secondary)" }}>24h change</dt>
                       <dd className="inline-flex items-center gap-1 rounded-full bg-[#E3F6EB] px-2.5 py-1 text-xs font-semibold text-[#1F8D41]">
                         <TrendingUp className="h-3.5 w-3.5" />
                         +6.8%
                       </dd>
                     </div>
                     <div className="flex items-center justify-between px-4 py-3">
-                      <dt className="text-sm text-[#1A1A1A]/70">Total pooled liquidity</dt>
-                      <dd className="text-sm font-semibold text-[#1A1A1A]">$1.64B</dd>
+                      <dt className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Total pooled liquidity</dt>
+                      <dd className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>$1.64B</dd>
                     </div>
                     <div className="flex items-center justify-between px-4 py-3">
-                      <dt className="text-sm text-[#1A1A1A]/70">Next governance vote</dt>
-                      <dd className="inline-flex items-center gap-1 text-sm font-semibold text-[#AD4409]">
+                      <dt className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Next governance vote</dt>
+                      <dd className="inline-flex items-center gap-1 text-sm font-semibold" style={{ color: "var(--color-heading-hover)" }}>
                         <TimerReset className="h-4 w-4" />
                         May 2 Emissions update
                       </dd>
@@ -214,8 +217,8 @@ export default function Article() {
                   </dl>
                 </div>
 
-                <div className="rounded-2xl border border-dashed border-[#D6BEA8]/80 bg-[#FAECE1]/60 p-5 text-sm text-[#1A1A1A]/90">
-                  <h4 className="text-base font-semibold text-[#1A1A1A]" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}>
+                <div className="rounded-2xl border border-dashed p-5 text-sm" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)", color: "var(--color-text-secondary)" }}>
+                  <h4 className="text-base font-semibold" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
                     Stay ahead
                   </h4>
                   <p className="mt-2">
@@ -229,11 +232,13 @@ export default function Article() {
                       id="memo-email"
                       type="email"
                       placeholder="you@dao.xyz"
-                      className="w-full rounded-md border border-[#D6BEA8]/70 bg-white/70 px-3 py-2 text-sm text-[#1A1A1A] outline-none transition focus:ring-2 focus:ring-[#D98C45]/30"
+                      className="w-full rounded-md border px-3 py-2 text-sm outline-none transition focus:ring-2"
+                      style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}
                     />
                     <button
                       type="button"
-                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[#D6BEA8]/70 bg-[#D98C45] px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:opacity-95"
+                      className="inline-flex items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:opacity-95"
+                      style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-primary)" }}
                     >
                       <Send className="h-4 w-4" />
                       Subscribe
@@ -246,18 +251,19 @@ export default function Article() {
         </section>
 
         {/* Related Articles */}
-        <section className="border-y border-[#D6BEA8]/70 bg-[#FDEBDA]/50">
+        <section className="border-y" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
           <div className="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="text-2xl font-semibold text-[#1A1A1A]" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}>
+                <h2 className="text-2xl font-semibold" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
                   More to explore
                 </h2>
-                <p className="text-sm text-[#1A1A1A]/80">Further reading on credit markets and altcoin liquidity cycles.</p>
+                <p className="text-sm" style={{ color: "var(--color-text-secondary)" }}>Further reading on credit markets and altcoin liquidity cycles.</p>
               </div>
               <Link
                 to="#"
-                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#AD4409] transition hover:text-[#1A1A1A]"
+                className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wide transition"
+                style={{ color: "var(--color-heading-hover)" }}
               >
                 View all analysis
                 <ArrowUpRight className="h-4 w-4" />
@@ -268,7 +274,8 @@ export default function Article() {
                 <Link
                   key={related._id || index}
                   to={`/article/${related.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D6BEA8]/70 bg-[#FFF5ED] transition hover:-translate-y-1 hover:shadow-md"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border transition hover:-translate-y-1 hover:shadow-md"
+                  style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}
                 >
                   <img
                     loading="lazy"
@@ -277,7 +284,7 @@ export default function Article() {
                     className="h-60 w-full object-cover"
                   />
                   <div className="flex flex-1 flex-col gap-4 p-5">
-                    <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-[#AD4409]">
+                    <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-heading-hover)" }}>
                       {index === 0 ? (
                         <>
                           <LineChart className="h-3.5 w-3.5" />
@@ -296,12 +303,12 @@ export default function Article() {
                       )}
                     </div>
                     <h3
-                      className="text-lg font-semibold leading-snug text-[#1A1A1A] transition-colors group-hover:!text-[#AD4409]"
-                      style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}
+                      className="text-lg font-semibold leading-snug transition-colors"
+                      style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}
                     >
                       {related.title}
                     </h3>
-                    <div className="mt-auto flex items-center justify-between text-xs text-[#1A1A1A]/70">
+                    <div className="mt-auto flex items-center justify-between text-xs" style={{ color: "var(--color-text-secondary)" }}>
                       <span>4 min read</span>
                       <span>{related.publishedAt || "Apr 18"}</span>
                     </div>
