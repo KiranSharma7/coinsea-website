@@ -1,5 +1,5 @@
 {
-  "name": "coinsea",
+  "name": "coinsae",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -33,4 +33,3 @@
     "vite": "^7.1.7"
   }
 }
-

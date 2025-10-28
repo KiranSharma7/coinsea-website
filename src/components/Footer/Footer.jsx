@@ -120,16 +120,17 @@ export default function Footer() {
             Disclaimer:
           </h4>
           <p className="text-sm leading-relaxed" style={{ color: "var(--color-text)" }}>
-            Coinsea content is meant to be informational in nature and should not be interpreted as investment advice. Trading, buying or selling cryptocurrencies should be considered a high-risk investment and every reader is advised to do their own research before making any decisions.
+            coinsae content is meant to be informational in nature and should not be interpreted as investment advice. Trading, buying or selling cryptocurrencies should be considered a high-risk investment and every reader is advised to do their own research before making any decisions.
           </p>
         </div>
 
         <div className="mt-8 border-t pt-6 text-xs" style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}>
           <p>
-            (c) <span id="year"></span> Coinsea. All rights reserved.
+            (c) <span id="year"></span> coinsae. All rights reserved.
           </p>
         </div>
       </div>
     </footer>
   );
 }
+

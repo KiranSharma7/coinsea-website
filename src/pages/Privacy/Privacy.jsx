@@ -9,14 +9,14 @@ export default function Privacy() {
     "@type": "PrivacyPolicy",
     name: `${SITE_NAME} Privacy Policy`,
     url: resolveCanonical("/privacy"),
-    description: "Coinsea privacy policy covering personal data handling, cookies, and user rights.",
+    description: "coinsae privacy policy covering personal data handling, cookies, and user rights.",
   }), []);
 
   return (
     <>
       <SEO
         title={`${SITE_NAME} Privacy Policy`}
-        description="Learn how Coinsea collects, stores, and protects your personal data across our cryptocurrency products."
+        description="Learn how coinsae collects, stores, and protects your personal data across our cryptocurrency products."
         canonical="/privacy"
         openGraph={{ type: "article" }}
         structuredData={structuredData}
@@ -52,10 +52,10 @@ export default function Privacy() {
                 1. Introduction
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                At Coinsea, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
+                At coinsae, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website and use our services.
               </p>
               <p style={{ color: "var(--color-text)" }}>
-                Please read this Privacy Policy carefully. By using Coinsea, you agree to the collection and use of information in accordance with this policy. If you do not agree with our policies and practices, please do not use our Service.
+                Please read this Privacy Policy carefully. By using coinsae, you agree to the collection and use of information in accordance with this policy. If you do not agree with our policies and practices, please do not use our Service.
               </p>
             </div>
           </div>
@@ -280,7 +280,7 @@ export default function Privacy() {
               </p>
               <ul className="space-y-1 pl-5" style={{ color: "var(--color-text)" }}>
                 <li className="list-disc">Through our Contact page</li>
-                <li className="list-disc">Email: privacy@coinsea.com</li>
+                <li className="list-disc">Email: privacy@coinsae.com</li>
               </ul>
             </div>
           </div>
@@ -289,7 +289,7 @@ export default function Privacy() {
         {/* Acknowledgment */}
         <div className="mt-12 rounded-lg border-2 p-6" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}>
           <p className="text-center text-sm" style={{ color: "var(--color-text-secondary)" }}>
-            By using Coinsea, you acknowledge that you have read and understood this Privacy Policy.
+            By using coinsae, you acknowledge that you have read and understood this Privacy Policy.
           </p>
         </div>
       </div>
@@ -297,3 +297,4 @@ export default function Privacy() {
     </>
   );
 }
+

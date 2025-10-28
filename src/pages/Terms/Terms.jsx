@@ -9,14 +9,14 @@ export default function Terms() {
     "@type": "LegalService",
     name: `${SITE_NAME} Terms of Service`,
     url: resolveCanonical("/terms"),
-    description: "Coinsea terms of use explaining user responsibilities, licensing, and legal agreements for the website.",
+    description: "coinsae terms of use explaining user responsibilities, licensing, and legal agreements for the website.",
   }), []);
 
   return (
     <>
       <SEO
         title={`${SITE_NAME} Terms of Service`}
-        description="Read the Coinsea Terms of Service to understand your responsibilities, permitted use, and legal rights."
+        description="Read the coinsae Terms of Service to understand your responsibilities, permitted use, and legal rights."
         canonical="/terms"
         openGraph={{ type: "article" }}
         structuredData={structuredData}
@@ -52,7 +52,7 @@ export default function Terms() {
                 1. Acceptance of Terms
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                Welcome to Coinsea. By accessing or using our website, mobile application, or any related services (collectively, the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Service.
+                Welcome to coinsae. By accessing or using our website, mobile application, or any related services (collectively, the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, please do not use the Service.
               </p>
               <p style={{ color: "var(--color-text)" }}>
                 We reserve the right to modify these Terms at any time. We will notify users of any material changes by posting the new Terms on this page and updating the "Last updated" date. Your continued use of the Service after such changes constitutes your acceptance of the modified Terms.
@@ -99,7 +99,7 @@ export default function Terms() {
               </h2>
               <h3 className="mb-2 font-semibold" style={{ color: "var(--color-text)" }}>3.1 Our Content</h3>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                All content on the Service, including but not limited to text, graphics, logos, images, videos, software, and data compilations, is the property of Coinsea or its content suppliers and is protected by international copyright, trademark, and other intellectual property laws.
+                All content on the Service, including but not limited to text, graphics, logos, images, videos, software, and data compilations, is the property of coinsae or its content suppliers and is protected by international copyright, trademark, and other intellectual property laws.
               </p>
               <h3 className="mb-2 font-semibold" style={{ color: "var(--color-text)" }}>3.2 Limited License</h3>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
@@ -107,7 +107,7 @@ export default function Terms() {
               </p>
               <h3 className="mb-2 font-semibold" style={{ color: "var(--color-text)" }}>3.3 User Content</h3>
               <p style={{ color: "var(--color-text)" }}>
-                If you submit, post, or share content through the Service (comments, reviews, forum posts, etc.), you grant Coinsea a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, adapt, publish, and distribute such content in connection with the Service. You represent that you own or have necessary rights to the content you submit.
+                If you submit, post, or share content through the Service (comments, reviews, forum posts, etc.), you grant coinsae a worldwide, non-exclusive, royalty-free license to use, reproduce, modify, adapt, publish, and distribute such content in connection with the Service. You represent that you own or have necessary rights to the content you submit.
               </p>
             </div>
           </div>
@@ -134,10 +134,10 @@ export default function Terms() {
                 5. Third-Party Links and Services
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                The Service may contain links to third-party websites or services that are not owned or controlled by Coinsea. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites or services.
+                The Service may contain links to third-party websites or services that are not owned or controlled by coinsae. We have no control over, and assume no responsibility for, the content, privacy policies, or practices of any third-party websites or services.
               </p>
               <p style={{ color: "var(--color-text)" }}>
-                You acknowledge and agree that Coinsea shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with the use of or reliance on any such content, goods, or services available on or through any such third-party websites or services.
+                You acknowledge and agree that coinsae shall not be responsible or liable, directly or indirectly, for any damage or loss caused or alleged to be caused by or in connection with the use of or reliance on any such content, goods, or services available on or through any such third-party websites or services.
               </p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export default function Terms() {
                 6. Limitation of Liability
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, COINSEA AND ITS OFFICERS, DIRECTORS, EMPLOYEES, AND AGENTS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM:
+                TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, coinsae AND ITS OFFICERS, DIRECTORS, EMPLOYEES, AND AGENTS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM:
               </p>
               <ul className="space-y-1 pl-5" style={{ color: "var(--color-text)" }}>
                 <li className="list-disc">Your access to or use of or inability to access or use the Service</li>
@@ -167,7 +167,7 @@ export default function Terms() {
                 7. Indemnification
               </h2>
               <p style={{ color: "var(--color-text)" }}>
-                You agree to indemnify, defend, and hold harmless Coinsea and its officers, directors, employees, contractors, agents, licensors, and suppliers from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms or your use of the Service.
+                You agree to indemnify, defend, and hold harmless coinsae and its officers, directors, employees, contractors, agents, licensors, and suppliers from and against any claims, liabilities, damages, judgments, awards, losses, costs, expenses, or fees (including reasonable attorneys' fees) arising out of or relating to your violation of these Terms or your use of the Service.
               </p>
             </div>
           </div>
@@ -194,7 +194,7 @@ export default function Terms() {
                 9. Governing Law and Dispute Resolution
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which Coinsea operates, without regard to its conflict of law provisions.
+                These Terms shall be governed by and construed in accordance with the laws of the jurisdiction in which coinsae operates, without regard to its conflict of law provisions.
               </p>
               <p style={{ color: "var(--color-text)" }}>
                 Any disputes arising out of or relating to these Terms or the Service shall be resolved through binding arbitration, except that either party may seek injunctive or other equitable relief in any court of competent jurisdiction.
@@ -210,7 +210,7 @@ export default function Terms() {
               </h2>
               <h3 className="mb-2 font-semibold" style={{ color: "var(--color-text)" }}>10.1 Entire Agreement</h3>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                These Terms constitute the entire agreement between you and Coinsea regarding the use of the Service and supersede all prior agreements and understandings.
+                These Terms constitute the entire agreement between you and coinsae regarding the use of the Service and supersede all prior agreements and understandings.
               </p>
               <h3 className="mb-2 font-semibold" style={{ color: "var(--color-text)" }}>10.2 Severability</h3>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
@@ -218,7 +218,7 @@ export default function Terms() {
               </p>
               <h3 className="mb-2 font-semibold" style={{ color: "var(--color-text)" }}>10.3 Waiver</h3>
               <p style={{ color: "var(--color-text)" }}>
-                No waiver of any term of these Terms shall be deemed a further or continuing waiver of such term or any other term, and Coinsea's failure to assert any right or provision under these Terms shall not constitute a waiver of such right or provision.
+                No waiver of any term of these Terms shall be deemed a further or continuing waiver of such term or any other term, and coinsae's failure to assert any right or provision under these Terms shall not constitute a waiver of such right or provision.
               </p>
             </div>
           </div>
@@ -230,7 +230,7 @@ export default function Terms() {
                 11. Contact Information
               </h2>
               <p style={{ color: "var(--color-text)" }}>
-                If you have any questions about these Terms, please contact us through our Contact page or email us at legal@coinsea.com.
+                If you have any questions about these Terms, please contact us through our Contact page or email us at legal@coinsae.com.
               </p>
             </div>
           </div>
@@ -239,7 +239,7 @@ export default function Terms() {
         {/* Acknowledgment */}
         <div className="mt-12 rounded-lg border-2 p-6" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}>
           <p className="text-center text-sm" style={{ color: "var(--color-text-secondary)" }}>
-            By using Coinsea, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
+            By using coinsae, you acknowledge that you have read, understood, and agree to be bound by these Terms of Service.
           </p>
         </div>
       </div>
@@ -247,3 +247,4 @@ export default function Terms() {
     </>
   );
 }
+

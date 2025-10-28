@@ -57,7 +57,7 @@ export default function Header() {
                 <Menu className="h-5 w-5" style={{ color: "var(--color-primary)" }} />
               </button>
               <Link to="/" className="flex items-center gap-2" style={{ color: "var(--color-text)" }}>
-                <img src="/coinsea-logo.svg" alt="Coinsea" className="h-8" />
+                <img src="/coinsae-logo.svg" alt="coinsae" className="h-8" />
               </Link>
             </div>
 
@@ -98,3 +98,4 @@ export default function Header() {
     </>
   );
 }
+

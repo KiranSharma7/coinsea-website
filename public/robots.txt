@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://coinsea.example/sitemap.xml
+Sitemap: https://coinsae.example/sitemap.xml
+

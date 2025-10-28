@@ -1,9 +1,9 @@
-export const SITE_NAME = "Coinsea";
-export const FALLBACK_ORIGIN = "https://coinsea.example";
+export const SITE_NAME = "coinsae";
+export const FALLBACK_ORIGIN = "https://coinsae.example";
 
 export const DEFAULT_SEO = {
   title: `${SITE_NAME} · Daily Markets & Insights`,
-  description: "Coinsea brings real-time cryptocurrency news, market data, and analysis to help traders and investors stay ahead of the digital asset markets.",
+  description: "coinsae brings real-time cryptocurrency news, market data, and analysis to help traders and investors stay ahead of the digital asset markets.",
   keywords: [
     "cryptocurrency news",
     "bitcoin analysis",
@@ -11,8 +11,8 @@ export const DEFAULT_SEO = {
     "blockchain insights",
     "defi updates",
   ].join(", "),
-  twitterHandle: "@coinsea",
-  defaultImage: "/coinsea-logo.svg",
+  twitterHandle: "@coinsae",
+  defaultImage: "/coinsae-logo.svg",
 };
 
 export function resolveCanonical(pathname) {
@@ -54,3 +54,5 @@ function getOrigin() {
   }
   return FALLBACK_ORIGIN.replace(/\/$/, "");
 }
+
+

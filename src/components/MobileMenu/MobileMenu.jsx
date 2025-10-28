@@ -64,7 +64,7 @@ export default function MobileMenu({ isOpen, onClose }) {
           {/* Header */}
           <div className="flex items-center justify-between border-b p-4" style={{ borderColor: "var(--color-border)" }}>
             <Link to="/" onClick={onClose} className="flex items-center gap-2">
-              <img src="/coinsea-logo.svg" alt="Coinsea" className="h-7" />
+              <img src="/coinsae-logo.svg" alt="coinsae" className="h-7" />
             </Link>
             <button
               onClick={onClose}
@@ -151,3 +151,4 @@ export default function MobileMenu({ isOpen, onClose }) {
     </>
   );
 }
+

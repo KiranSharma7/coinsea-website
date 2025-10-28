@@ -9,14 +9,14 @@ export default function Disclaimer() {
     "@type": "WebPage",
     name: `${SITE_NAME} Investment Disclaimer`,
     url: resolveCanonical("/disclaimer"),
-    description: "Understand the investment risks, limitations, and liability terms that govern Coinsea's cryptocurrency coverage.",
+    description: "Understand the investment risks, limitations, and liability terms that govern coinsae's cryptocurrency coverage.",
   }), []);
 
   return (
     <>
       <SEO
         title={`${SITE_NAME} Disclaimer`}
-        description="Review Coinsea's investment disclaimer, risk disclosures, and editorial limitations before making trading decisions."
+        description="Review coinsae's investment disclaimer, risk disclosures, and editorial limitations before making trading decisions."
         canonical="/disclaimer"
         openGraph={{ type: "article" }}
         structuredData={structuredData}
@@ -75,13 +75,13 @@ export default function Disclaimer() {
                 </h2>
               </div>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                The information provided on Coinsea is for <strong>informational and educational purposes only</strong> and should not be interpreted as investment advice, financial advice, trading advice, or any other sort of advice.
+                The information provided on coinsae is for <strong>informational and educational purposes only</strong> and should not be interpreted as investment advice, financial advice, trading advice, or any other sort of advice.
               </p>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                Nothing contained on this website constitutes a solicitation, recommendation, endorsement, or offer by Coinsea or any third party service provider to buy or sell any securities or other financial instruments in this or in any other jurisdiction.
+                Nothing contained on this website constitutes a solicitation, recommendation, endorsement, or offer by coinsae or any third party service provider to buy or sell any securities or other financial instruments in this or in any other jurisdiction.
               </p>
               <p style={{ color: "var(--color-text)" }}>
-                All content on this website is information of a general nature and does not address the circumstances of any particular individual or entity. Coinsea does not provide personalized investment advice or other financial advice.
+                All content on this website is information of a general nature and does not address the circumstances of any particular individual or entity. coinsae does not provide personalized investment advice or other financial advice.
               </p>
             </div>
           </div>
@@ -145,7 +145,7 @@ export default function Disclaimer() {
                 Accuracy and Completeness
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                While we strive to provide accurate and up-to-date information, Coinsea makes no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the information, products, services, or related graphics contained on the website.
+                While we strive to provide accurate and up-to-date information, coinsae makes no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the information, products, services, or related graphics contained on the website.
               </p>
               <p style={{ color: "var(--color-text)" }}>
                 Market data, prices, charts, and other information may be delayed or inaccurate. Always verify information from multiple independent sources before making investment decisions.
@@ -160,7 +160,7 @@ export default function Disclaimer() {
                 Third-Party Content and Links
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                Coinsea may contain links to third-party websites or content from external sources. We have no control over the nature, content, and availability of those sites. The inclusion of any links does not necessarily imply a recommendation or endorse the views expressed within them.
+                coinsae may contain links to third-party websites or content from external sources. We have no control over the nature, content, and availability of those sites. The inclusion of any links does not necessarily imply a recommendation or endorse the views expressed within them.
               </p>
               <p style={{ color: "var(--color-text)" }}>
                 We are not responsible for any losses or damages that may arise from your use of third-party websites or services.
@@ -187,7 +187,7 @@ export default function Disclaimer() {
                 Limitation of Liability
               </h2>
               <p style={{ color: "var(--color-text)" }}>
-                Under no circumstance shall Coinsea, its owners, employees, or contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the website or any content therein.
+                Under no circumstance shall coinsae, its owners, employees, or contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the website or any content therein.
               </p>
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function Disclaimer() {
             <strong>Last Updated:</strong> {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
           </p>
           <p className="mt-3 text-center text-sm" style={{ color: "var(--color-text-secondary)" }}>
-            By using Coinsea, you acknowledge that you have read and understood this disclaimer and agree to be bound by its terms.
+            By using coinsae, you acknowledge that you have read and understood this disclaimer and agree to be bound by its terms.
           </p>
         </div>
       </div>
@@ -207,3 +207,4 @@ export default function Disclaimer() {
     </>
   );
 }
+

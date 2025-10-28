@@ -9,14 +9,14 @@ export default function Editorial() {
     "@type": "WebPage",
     name: `${SITE_NAME} Editorial Policy`,
     url: resolveCanonical("/editorial"),
-    description: "Coinsea editorial standards outlining sourcing, verification, corrections, and conflict-of-interest policies.",
+    description: "coinsae editorial standards outlining sourcing, verification, corrections, and conflict-of-interest policies.",
   }), []);
 
   return (
     <>
       <SEO
         title={`${SITE_NAME} Editorial Policy`}
-        description="Review Coinsea's editorial principles, fact-checking process, and conflict-of-interest guidelines."
+        description="Review coinsae's editorial principles, fact-checking process, and conflict-of-interest guidelines."
         canonical="/editorial"
         openGraph={{ type: "article" }}
         structuredData={structuredData}
@@ -52,7 +52,7 @@ export default function Editorial() {
                 Our Editorial Mission
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                Coinsea is committed to providing accurate, balanced, and comprehensive coverage of the cryptocurrency and blockchain industry. Our editorial mission is to inform, educate, and empower our readers with reliable information they can trust when making decisions in the digital asset space.
+                coinsae is committed to providing accurate, balanced, and comprehensive coverage of the cryptocurrency and blockchain industry. Our editorial mission is to inform, educate, and empower our readers with reliable information they can trust when making decisions in the digital asset space.
               </p>
               <p style={{ color: "var(--color-text)" }}>
                 We strive to maintain the highest standards of journalism while remaining accessible to both newcomers and experienced cryptocurrency enthusiasts.
@@ -211,7 +211,7 @@ export default function Editorial() {
                 User-Generated Content
               </h2>
               <p className="mb-3" style={{ color: "var(--color-text)" }}>
-                User comments and contributions enrich our community, but they do not represent the views of Coinsea. We moderate user content to:
+                User comments and contributions enrich our community, but they do not represent the views of coinsae. We moderate user content to:
               </p>
               <ul className="space-y-1 pl-5" style={{ color: "var(--color-text)" }}>
                 <li className="list-disc">Remove spam, harassment, and abusive content</li>
@@ -256,7 +256,7 @@ export default function Editorial() {
               </p>
               <ul className="mb-3 space-y-1 pl-5" style={{ color: "var(--color-text)" }}>
                 <li className="list-disc">Contact us through our Contact page</li>
-                <li className="list-disc">Email our editorial team at editorial@coinsea.com</li>
+                <li className="list-disc">Email our editorial team at editorial@coinsae.com</li>
                 <li className="list-disc">Report factual errors for correction</li>
                 <li className="list-disc">Suggest topics for coverage</li>
               </ul>
@@ -281,3 +281,4 @@ export default function Editorial() {
     </>
   );
 }
+

@@ -1,38 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://coinsea.example/</loc>
+    <loc>https://coinsae.example/</loc>
     <changefreq>hourly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://coinsea.example/about</loc>
+    <loc>https://coinsae.example/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://coinsea.example/disclaimer</loc>
+    <loc>https://coinsae.example/disclaimer</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://coinsea.example/terms</loc>
+    <loc>https://coinsae.example/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://coinsea.example/privacy</loc>
+    <loc>https://coinsae.example/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://coinsea.example/editorial</loc>
+    <loc>https://coinsae.example/editorial</loc>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://coinsea.example/contact</loc>
+    <loc>https://coinsae.example/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
 </urlset>
+

@@ -32,7 +32,7 @@ export default function Home() {
     <>
       <SEO
         title={`${SITE_NAME} · Cryptocurrency News, Prices & Research`}
-        description="Daily cryptocurrency headlines, market data, comparison tools, and long-form analysis from Coinsea."
+        description="Daily cryptocurrency headlines, market data, comparison tools, and long-form analysis from coinsae."
         canonical="/"
         openGraph={{ type: "website" }}
         structuredData={structuredData}
@@ -61,3 +61,5 @@ export default function Home() {
     </>
   );
 }
+
+

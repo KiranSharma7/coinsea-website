@@ -13,7 +13,7 @@ export const useTheme = () => {
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
     // Check localStorage first, fallback to system preference
-    const savedTheme = localStorage.getItem("coinsea-theme");
+    const savedTheme = localStorage.getItem("coinsae-theme");
     if (savedTheme) {
       return savedTheme;
     }
@@ -28,7 +28,7 @@ export const ThemeProvider = ({ children }) => {
     // Apply theme to document
     document.documentElement.setAttribute("data-theme", theme);
     // Save to localStorage
-    localStorage.setItem("coinsea-theme", theme);
+    localStorage.setItem("coinsae-theme", theme);
   }, [theme]);
 
   const toggleTheme = () => {
@@ -41,3 +41,4 @@ export const ThemeProvider = ({ children }) => {
     </ThemeContext.Provider>
   );
 };
+

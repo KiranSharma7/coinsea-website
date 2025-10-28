@@ -9,14 +9,14 @@ export default function About() {
     "@type": "AboutPage",
     name: `${SITE_NAME} About`,
     url: resolveCanonical("/about"),
-    description: "Learn how Coinsea delivers accurate cryptocurrency journalism, market research, and investor education.",
+    description: "Learn how coinsae delivers accurate cryptocurrency journalism, market research, and investor education.",
   }), []);
 
   return (
     <>
       <SEO
         title={`About ${SITE_NAME}`}
-        description="Discover the mission, team, and values driving Coinsea's cryptocurrency news and research platform."
+        description="Discover the mission, team, and values driving coinsae's cryptocurrency news and research platform."
         canonical="/about"
         openGraph={{ type: "article" }}
         structuredData={structuredData}
@@ -32,7 +32,7 @@ export default function About() {
               color: "var(--color-text)",
             }}
           >
-            About Coinsea
+            About coinsae
           </h1>
           <p className="mx-auto max-w-2xl text-lg" style={{ color: "var(--color-text-secondary)" }}>
             Your trusted source for cryptocurrency news, analysis, and insights in the ever-evolving digital asset landscape.
@@ -51,7 +51,7 @@ export default function About() {
               </h2>
             </div>
             <p className="mb-4 text-lg leading-relaxed" style={{ color: "var(--color-text)" }}>
-              At Coinsea, we're dedicated to empowering individuals with accurate, timely, and comprehensive information about cryptocurrencies and blockchain technology. We believe that informed investors make better decisions, and our mission is to democratize access to high-quality crypto intelligence.
+              At coinsae, we're dedicated to empowering individuals with accurate, timely, and comprehensive information about cryptocurrencies and blockchain technology. We believe that informed investors make better decisions, and our mission is to democratize access to high-quality crypto intelligence.
             </p>
             <p className="text-lg leading-relaxed" style={{ color: "var(--color-text)" }}>
               Whether you're a seasoned trader or just starting your crypto journey, we provide the tools, insights, and analysis you need to navigate the complex world of digital assets with confidence.
@@ -183,7 +183,7 @@ export default function About() {
             Our Team
           </h2>
           <p className="mx-auto max-w-2xl" style={{ color: "var(--color-text-secondary)" }}>
-            Coinsea is powered by a diverse team of journalists, blockchain developers, financial analysts, and crypto enthusiasts who are passionate about making cryptocurrency accessible to everyone. Our editorial team has decades of combined experience in financial journalism, technology, and digital assets.
+            coinsae is powered by a diverse team of journalists, blockchain developers, financial analysts, and crypto enthusiasts who are passionate about making cryptocurrency accessible to everyone. Our editorial team has decades of combined experience in financial journalism, technology, and digital assets.
           </p>
         </div>
 
@@ -206,3 +206,4 @@ export default function About() {
     </>
   );
 }
+

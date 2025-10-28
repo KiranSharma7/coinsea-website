@@ -42,7 +42,7 @@ export default function Article() {
   const relatedArticles = postsData?.articles?.slice(0, 3) || []; // 3 related articles
   const articleCategory = resolveCategory(article.category, 1);
 
-  const articleDescription = article.excerpt || article.description || "In-depth cryptocurrency reporting and analysis from Coinsea.";
+  const articleDescription = article.excerpt || article.description || "In-depth cryptocurrency reporting and analysis from coinsae.";
   const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
   const articleUrl = article.slug ? resolveCanonical(`/article/${article.slug}`) : resolveCanonical(currentPath);
   const articleImage = resolveOgImage(article.featuredImage);
@@ -60,7 +60,7 @@ export default function Article() {
       dateModified: article.updatedAt || article.publishedAt || undefined,
       author: {
         "@type": "Person",
-        name: article.author || "Coinsea Editorial Team",
+        name: article.author || "coinsae Editorial Team",
       },
       publisher: {
         "@type": "Organization",
@@ -387,3 +387,5 @@ export default function Article() {
     </>
   );
 }
+
+

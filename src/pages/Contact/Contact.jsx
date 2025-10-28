@@ -65,14 +65,14 @@ export default function Contact() {
     "@type": "ContactPage",
     name: `${SITE_NAME} Contact`,
     url: resolveCanonical("/contact"),
-    description: "Get in touch with Coinsea's editorial, partnerships, and support teams.",
+    description: "Get in touch with coinsae's editorial, partnerships, and support teams.",
   }), []);
 
   return (
     <>
       <SEO
         title={`Contact ${SITE_NAME}`}
-        description="Contact Coinsea for press inquiries, advertising opportunities, partnership proposals, or reader support."
+        description="Contact coinsae for press inquiries, advertising opportunities, partnership proposals, or reader support."
         canonical="/contact"
         openGraph={{ type: "website" }}
         structuredData={structuredData}
@@ -110,8 +110,8 @@ export default function Contact() {
                 <p className="mb-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
                   For general inquiries
                 </p>
-                <a href="mailto:contact@coinsea.com" className="text-sm hover:underline" style={{ color: "var(--color-primary)" }}>
-                  contact@coinsea.com
+                <a href="mailto:contact@coinsae.com" className="text-sm hover:underline" style={{ color: "var(--color-primary)" }}>
+                  contact@coinsae.com
                 </a>
               </div>
             </div>
@@ -128,8 +128,8 @@ export default function Contact() {
                 <p className="mb-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
                   News tips and corrections
                 </p>
-                <a href="mailto:editorial@coinsea.com" className="text-sm hover:underline" style={{ color: "var(--color-primary)" }}>
-                  editorial@coinsea.com
+                <a href="mailto:editorial@coinsae.com" className="text-sm hover:underline" style={{ color: "var(--color-primary)" }}>
+                  editorial@coinsae.com
                 </a>
               </div>
             </div>
@@ -146,8 +146,8 @@ export default function Contact() {
                 <p className="mb-2 text-sm" style={{ color: "var(--color-text-secondary)" }}>
                   Partnerships and advertising
                 </p>
-                <a href="mailto:business@coinsea.com" className="text-sm hover:underline" style={{ color: "var(--color-primary)" }}>
-                  business@coinsea.com
+                <a href="mailto:business@coinsae.com" className="text-sm hover:underline" style={{ color: "var(--color-primary)" }}>
+                  business@coinsae.com
                 </a>
               </div>
             </div>
@@ -360,3 +360,4 @@ export default function Contact() {
     </>
   );
 }
+
