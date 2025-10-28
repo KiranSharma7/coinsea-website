@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getPosts } from "../../../api/client";
 import { resolveCategory } from "../../utils/cryptoCategories";
+import { AltcoinsSkeleton } from "../Skeleton/Skeleton";
 
 export default function Altcoins() {
   const { data, isLoading, error } = useQuery({
@@ -10,7 +11,19 @@ export default function Altcoins() {
     queryFn: () => getPosts(1),
   });
 
-  if (isLoading) return <p className="p-6 text-center">Loading altcoins...</p>;
+  if (isLoading) {
+    return (
+      <section className="py-8 sm:py-10">
+        <div className="mx-auto max-w-7xl space-y-8 px-4 sm:px-6 lg:px-8">
+          <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
+            Altcoins
+          </h2>
+          <AltcoinsSkeleton />
+        </div>
+      </section>
+    );
+  }
+
   if (error) return <p className="p-6 text-center text-red-500">Error loading altcoins</p>;
 
   const articles = data?.articles || [];
@@ -50,6 +63,7 @@ export default function Altcoins() {
                 src={heroArticle.featuredImage || "https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&w=900&q=80"}
                 alt={heroArticle.title || "Altcoin coverage"}
                 className="h-full w-full object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
               />
             </div>
           </div>
@@ -69,6 +83,7 @@ export default function Altcoins() {
                 src={article.featuredImage || `https://images.unsplash.com/photo-${1591696205602 + index}?auto=format&fit=crop&w=200&q=80`}
                 alt={article.title}
                 className="h-20 w-20 flex-shrink-0 rounded-md object-cover"
+                sizes="80px"
               />
               <div className="flex flex-col">
                 <h3

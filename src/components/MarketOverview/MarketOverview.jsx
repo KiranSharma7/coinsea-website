@@ -24,7 +24,7 @@ export default function MarketOverview() {
     {
       name: "Bitcoin",
       symbol: "BTC",
-      image: "https://images.unsplash.com/photo-1623170886657-c2c94d2a9f38?q=80&w=120&auto=format&fit=crop",
+      image: "/coin-icons/bitcoin.png",
       price: "$67,240",
       change24h: { value: "1.2%", positive: true },
       change7d: { value: "4.1%", neutral: true },
@@ -33,7 +33,7 @@ export default function MarketOverview() {
     {
       name: "Ethereum",
       symbol: "ETH",
-      image: "https://images.unsplash.com/photo-1621416894531-4d68d7ce9d71?q=80&w=120&auto=format&fit=crop",
+      image: "/coin-icons/ethereum.png",
       price: "$3,180",
       change24h: { value: "-0.6%", positive: false },
       change7d: { value: "2.2%", positive: true },
@@ -42,7 +42,7 @@ export default function MarketOverview() {
     {
       name: "Solana",
       symbol: "SOL",
-      image: "https://images.unsplash.com/photo-1642104704074-907b421c8d92?q=80&w=120&auto=format&fit=crop",
+      image: "/coin-icons/solana.png",
       price: "$152.30",
       change24h: { value: "3.8%", positive: true },
       change7d: { value: "9.6%", positive: true },
@@ -51,7 +51,7 @@ export default function MarketOverview() {
     {
       name: "XRP",
       symbol: "XRP",
-      image: "https://images.unsplash.com/photo-1640340434922-cb092d05f170?q=80&w=120&auto=format&fit=crop",
+      image: "/coin-icons/xrp.png",
       price: "$0.62",
       change24h: { value: "0.9%", neutral: true },
       change7d: { value: "-1.7%", positive: false },
@@ -170,7 +170,7 @@ export default function MarketOverview() {
           <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
             Market Overview
           </h2>
-          <Link to="#" className="inline-flex items-center gap-2 text-sm font-medium hover:underline" style={{ color: "var(--color-primary)" }}>
+          <Link to="#" className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium hover:underline" style={{ color: "var(--color-primary)" }}>
             View all markets
             <ArrowRight className="h-4 w-4" />
           </Link>
@@ -203,7 +203,13 @@ export default function MarketOverview() {
                       <tr key={asset.symbol} className="transition-colors" style={{ backgroundColor: "var(--color-card)" }}>
                         <td className="px-4 py-3">
                           <div className="flex items-center gap-2">
-                            <img alt={asset.name} src={asset.image} className="h-6 w-6 rounded object-cover" />
+                            <img
+                              alt={asset.name}
+                              src={asset.image}
+                              className="h-6 w-6 rounded object-cover"
+                              loading="lazy"
+                              sizes="24px"
+                            />
                             <div>
                               <div className="font-medium" style={{ color: "var(--color-text)" }}>{asset.name}</div>
                               <div className="text-xs" style={{ color: "var(--color-text-secondary)" }}>{asset.symbol}</div>
@@ -259,7 +265,7 @@ export default function MarketOverview() {
                           </div>
                         </td>
                         <td className="px-4 py-3 text-right">
-                          <button className="inline-flex items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}>
+                          <button className="inline-flex cursor-pointer items-center gap-1 rounded-md border px-2.5 py-1.5 text-xs font-medium shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}>
                             Trade
                           </button>
                         </td>
@@ -277,9 +283,11 @@ export default function MarketOverview() {
               <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: "var(--color-border)" }}>
                 <div className="flex items-center gap-2">
                   <img
-                    src="https://images.unsplash.com/photo-1621416894569-0f39fdd4b605?q=80&w=60&auto=format&fit=crop"
+                    src="/coin-icons/bitcoin.png"
                     alt="BTC icon"
                     className="h-6 w-6 rounded object-cover"
+                    loading="lazy"
+                    sizes="24px"
                   />
                   <div>
                     <div className="text-sm font-semibold" style={{ color: "var(--color-text)" }}>BTC / USD</div>
@@ -287,9 +295,9 @@ export default function MarketOverview() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <button className="rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1D</button>
-                  <button className="rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1W</button>
-                  <button className="rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1M</button>
+                  <button className="cursor-pointer rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1D</button>
+                  <button className="cursor-pointer rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1W</button>
+                  <button className="cursor-pointer rounded-md border px-2 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>1M</button>
                 </div>
               </div>
               <div className="p-4">

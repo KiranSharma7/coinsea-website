@@ -4,6 +4,7 @@ import { LineChart, Radar, Gavel, Bell, Plus } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getPosts } from "../../../api/client";
 import { resolveCategory } from "../../utils/cryptoCategories";
+import { HeroTrendingSkeleton } from "../Skeleton/Skeleton";
 
 export default function HeroTrending() {
   const { data, isLoading, error } = useQuery({
@@ -11,7 +12,16 @@ export default function HeroTrending() {
     queryFn: () => getPosts(1),
   });
 
-  if (isLoading) return <p className="p-6 text-center">Loading articles...</p>;
+  if (isLoading) {
+    return (
+      <section>
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <HeroTrendingSkeleton />
+        </div>
+      </section>
+    );
+  }
+
   if (error) return <p className="p-6 text-center text-red-500">Error loading articles</p>;
 
   const articles = data?.articles || [];
@@ -31,22 +41,22 @@ export default function HeroTrending() {
                   src={heroArticle.featuredImage || "https://images.unsplash.com/photo-1640340434393-53295a72a996?q=80&w=1600&auto=format&fit=crop"}
                   alt={heroArticle.title}
                   className="h-64 w-full object-cover sm:h-80 lg:h-[22rem]"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 66vw, 900px"
+                  fetchpriority="high"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent/5 to-transparent"></div>
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-transparent/10 to-transparent"></div>
                 <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
                   <span className="mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-background)", color: "var(--color-heading-hover)" }}>
                     <LineChart className="h-3.5 w-3.5" />
                     {resolveCategory(heroArticle.category, 6)}
                   </span>
-                  <h2
+                  <span
                     className="text-2xl font-semibold leading-tight tracking-tight text-white transition-colors group-hover:opacity-90 sm:text-3xl"
                     style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif" }}
                   >
                     {heroArticle.title}
-                  </h2>
-                  <p className="mt-2 text-sm text-white">
-                    {heroArticle.excerpt || heroArticle.description}
-                  </p>
+                  </span>
+                  {/* Removed excerpt/description under hero title as requested */}
                 </div>
               </div>
             </Link>
@@ -59,6 +69,8 @@ export default function HeroTrending() {
                     src={post.featuredImage || `https://images.unsplash.com/photo-${1559526324593 + index}?q=80&w=600&auto=format&fit=crop`}
                     alt={post.title}
                     className="h-24 w-28 rounded-md object-cover"
+                    loading="lazy"
+                    sizes="112px"
                   />
                   <div className="flex-1">
                     <div className="mb-2 inline-flex items-center gap-2 rounded-full border px-2.5 py-0.5 text-[11px] font-medium" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-heading-hover)" }}>

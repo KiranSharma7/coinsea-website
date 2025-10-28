@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import DOMPurify from "dompurify";
@@ -21,6 +21,9 @@ import {
   Globe2,
 } from "lucide-react";
 import { resolveCategory } from "../../utils/cryptoCategories";
+import { ArticlePageSkeleton } from "../Skeleton/Skeleton";
+import SEO from "../SEO/SEO";
+import { SITE_NAME, resolveCanonical, resolveOgImage } from "../../config/seo";
 
 export default function Article() {
   const { slug } = useParams();
@@ -35,25 +38,83 @@ export default function Article() {
     queryFn: () => getPosts(1),
   });
 
-  if (articleLoading) return <p className="p-6 text-center">Loading article...</p>;
+  if (articleLoading) return <ArticlePageSkeleton />;
   if (articleError) return <p className="p-6 text-center text-red-500">Error loading article</p>;
-
-  // Debug: Log the API response
-  console.log('Full API Response:', articleData);
-  console.log('Article object:', articleData?.article);
-  console.log('Direct data:', articleData);
 
   const article = articleData?.article || articleData || {};
   const relatedArticles = postsData?.articles?.slice(0, 3) || []; // 3 related articles
   const articleCategory = resolveCategory(article.category, 1);
 
-  // Debug: Log what we're actually using
-  console.log('Article being used:', article);
-  console.log('Has content?', !!article.content);
-  console.log('Has excerpt?', !!article.excerpt);
+  const articleDescription = article.excerpt || article.description || "In-depth cryptocurrency reporting and analysis from Coinsea.";
+  const currentPath = typeof window !== "undefined" ? window.location.pathname : "/";
+  const articleUrl = article.slug ? resolveCanonical(`/article/${article.slug}`) : resolveCanonical(currentPath);
+  const articleImage = resolveOgImage(article.featuredImage);
+
+  const structuredData = useMemo(() => {
+    if (!article.title) {
+      return null;
+    }
+    return {
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      headline: article.title,
+      description: articleDescription,
+      datePublished: article.publishedAt || article.createdAt || undefined,
+      dateModified: article.updatedAt || article.publishedAt || undefined,
+      author: {
+        "@type": "Person",
+        name: article.author || "Coinsea Editorial Team",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: SITE_NAME,
+        logo: {
+          "@type": "ImageObject",
+          url: resolveOgImage(),
+        },
+      },
+      image: articleImage ? [articleImage] : undefined,
+      mainEntityOfPage: articleUrl,
+    };
+  }, [article.title, articleDescription, article.publishedAt, article.updatedAt, article.createdAt, article.author, articleImage, articleUrl]);
+
+  const additionalMeta = useMemo(() => {
+    const entries = [];
+    if (article.publishedAt) {
+      entries.push({ property: "article:published_time", content: article.publishedAt });
+    }
+    if (article.updatedAt) {
+      entries.push({ property: "article:modified_time", content: article.updatedAt });
+    }
+    if (article.author) {
+      entries.push({ property: "article:author", content: article.author });
+      entries.push({ name: "author", content: article.author });
+    }
+    if (articleCategory) {
+      entries.push({ property: "article:section", content: articleCategory });
+    }
+    return entries;
+  }, [article.publishedAt, article.updatedAt, article.author, articleCategory]);
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "var(--color-background)", color: "var(--color-text)" }}>
+    <>
+      <SEO
+        title={article.title ? `${article.title} · ${SITE_NAME}` : `${SITE_NAME} Article`}
+        description={articleDescription}
+        canonical={article.slug ? `/article/${article.slug}` : undefined}
+        openGraph={{
+          type: "article",
+          image: articleImage,
+        }}
+        twitter={{
+          title: article.title,
+          description: articleDescription,
+          image: articleImage,
+        }}
+        structuredData={structuredData}
+        additionalMeta={additionalMeta}
+      />
+      <div className="min-h-screen" style={{ backgroundColor: "var(--color-background)", color: "var(--color-text)" }}>
       <main>
         {/* Article Hero */}
         <section className="border-b" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card)" }}>
@@ -144,6 +205,8 @@ export default function Article() {
                 src={article.featuredImage || "https://images.unsplash.com/photo-1573497491208-6b1acb260507?auto=format&fit=crop&w=900&q=80"}
                 alt={article.title}
                 className="h-full w-full max-h-[540px] object-cover"
+                fetchpriority="high"
+                sizes="(max-width: 1280px) 100vw, 1280px"
               />
               <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs" style={{ color: "var(--color-text-secondary)" }}>
                 <span>Featured image for this article.</span>
@@ -282,6 +345,7 @@ export default function Article() {
                     src={related.featuredImage || `https://images.unsplash.com/photo-${1618005198919 + index}?auto=format&fit=crop&w=800&q=80`}
                     alt={related.title}
                     className="h-60 w-full object-cover"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <div className="flex flex-1 flex-col gap-4 p-5">
                     <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wide" style={{ color: "var(--color-heading-hover)" }}>
@@ -319,6 +383,7 @@ export default function Article() {
           </div>
         </section>
       </main>
-    </div>
+      </div>
+    </>
   );
 }

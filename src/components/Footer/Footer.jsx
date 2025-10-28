@@ -46,22 +46,22 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
+                <Link to="/about" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
                   About
                 </Link>
               </li>
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
-                  Careers
+                <Link to="/editorial" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
+                  Editorial Policy
                 </Link>
               </li>
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
+                <Link to="#" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
                   Advertise
                 </Link>
               </li>
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
+                <Link to="/contact" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
                   Contact
                 </Link>
               </li>
@@ -73,23 +73,23 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
+                <Link to="/privacy" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
                   Privacy
                 </Link>
               </li>
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
+                <Link to="/terms" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
                   Terms
                 </Link>
               </li>
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
+                <Link to="/privacy" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
                   Cookies
                 </Link>
               </li>
               <li>
-                <Link to="#" className="transition-colors" style={{ color: "var(--color-text)" }}>
-                  Disclosures
+                <Link to="/disclaimer" className="cursor-pointer transition-colors hover:underline" style={{ color: "var(--color-text)" }}>
+                  Disclaimer
                 </Link>
               </li>
             </ul>
@@ -120,7 +120,7 @@ export default function Footer() {
             Disclaimer:
           </h4>
           <p className="text-sm leading-relaxed" style={{ color: "var(--color-text)" }}>
-            AMBCrypto's content is meant to be informational in nature and should not be interpreted as investment advice. Trading, buying or selling cryptocurrencies should be considered a high-risk investment and every reader is advised to do their own research before making any decisions.
+            Coinsea content is meant to be informational in nature and should not be interpreted as investment advice. Trading, buying or selling cryptocurrencies should be considered a high-risk investment and every reader is advised to do their own research before making any decisions.
           </p>
         </div>
 

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { getPosts } from "../../../api/client";
 import { resolveCategory } from "../../utils/cryptoCategories";
+import { FeaturedRailSkeleton } from "../Skeleton/Skeleton";
 
 export default function FeaturedRail() {
   const { data, isLoading, error } = useQuery({
@@ -10,7 +11,21 @@ export default function FeaturedRail() {
     queryFn: () => getPosts(1),
   });
 
-  if (isLoading) return <p className="p-6 text-center">Loading featured articles...</p>;
+  if (isLoading) {
+    return (
+      <section>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="py-5">
+            <h2 className="mb-3 text-sm font-medium" style={{ fontFamily: "'Inter','Space Grotesk',system-ui,sans-serif", color: "var(--color-text)" }}>
+              Featured
+            </h2>
+            <FeaturedRailSkeleton />
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (error) return <p className="p-6 text-center text-red-500">Error loading featured articles</p>;
 
   const articles = data?.articles || [];
@@ -36,6 +51,7 @@ export default function FeaturedRail() {
                   src={post.featuredImage || `https://images.unsplash.com/photo-${1524140519615 + index}?auto=format&fit=crop&w=900&q=80`}
                   alt={post.title}
                   className="h-24 w-24 flex-shrink-0 rounded-md object-cover"
+                  sizes="96px"
                 />
                 <div className="flex-1">
                   <span className="mb-2 inline-block text-xs font-medium uppercase" style={{ color: "var(--color-heading-hover)" }}>

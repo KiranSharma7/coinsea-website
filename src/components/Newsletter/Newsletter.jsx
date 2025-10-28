@@ -40,7 +40,7 @@ export default function Newsletter() {
                   />
                 </div>
               </div>
-              <button type="submit" className="w-full bg-white py-4 text-center text-lg font-semibold transition hover:bg-white/95" style={{ color: "var(--color-primary)" }}>
+              <button type="submit" className="w-full cursor-pointer bg-white py-4 text-center text-lg font-semibold transition hover:bg-white/95" style={{ color: "var(--color-primary)" }}>
                 Subscribe now
               </button>
             </form>

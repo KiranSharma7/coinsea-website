@@ -4,6 +4,7 @@ import { Filter, RefreshCcw } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { getPosts } from "../../../api/client";
 import { resolveCategory } from "../../utils/cryptoCategories";
+import { BlogCardSkeleton, GridSkeleton } from "../Skeleton/Skeleton";
 
 export default function LatestNews() {
   const { data, isLoading, error } = useQuery({
@@ -11,7 +12,31 @@ export default function LatestNews() {
     queryFn: () => getPosts(1),
   });
 
-  if (isLoading) return <p className="p-6 text-center">Loading latest news...</p>;
+  if (isLoading) {
+    return (
+      <section>
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="mb-5 flex items-center justify-between">
+            <h2 className="text-lg font-semibold tracking-tight" style={{ fontFamily: "'Space Grotesk','Inter',system-ui,sans-serif", color: "var(--color-text)" }}>
+              Latest
+            </h2>
+            <div className="flex items-center gap-2">
+              <button className="inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>
+                <Filter className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
+                Filters
+              </button>
+              <button className="inline-flex items-center gap-2 rounded-md border px-3 py-1.5 text-xs font-medium shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)", color: "var(--color-text)" }}>
+                <RefreshCcw className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
+                Refresh
+              </button>
+            </div>
+          </div>
+          <GridSkeleton count={12} Component={BlogCardSkeleton} columns={4} />
+        </div>
+      </section>
+    );
+  }
+
   if (error) return <p className="p-6 text-center text-red-500">Error loading latest news</p>;
 
   const articles = data?.articles || [];
@@ -48,6 +73,8 @@ export default function LatestNews() {
                 src={article.featuredImage || `https://images.unsplash.com/photo-${1616077168079 + index}?q=80&w=1200&auto=format&fit=crop`}
                 alt={article.title}
                 className="h-[250px] w-full object-cover"
+                loading="lazy"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
               <div className="flex flex-1 flex-col p-4">
                 <div className="mb-2 flex items-center justify-between">
