@@ -1,9 +1,27 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Target, Users, TrendingUp, Shield } from "lucide-react";
+import SEO from "../../components/SEO/SEO";
+import { SITE_NAME, resolveCanonical } from "../../config/seo";
 
 export default function About() {
+  const structuredData = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: `${SITE_NAME} About`,
+    url: resolveCanonical("/about"),
+    description: "Learn how Coinsea delivers accurate cryptocurrency journalism, market research, and investor education.",
+  }), []);
+
   return (
-    <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
+    <>
+      <SEO
+        title={`About ${SITE_NAME}`}
+        description="Discover the mission, team, and values driving Coinsea's cryptocurrency news and research platform."
+        canonical="/about"
+        openGraph={{ type: "article" }}
+        structuredData={structuredData}
+      />
+      <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -184,6 +202,7 @@ export default function About() {
           </div>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

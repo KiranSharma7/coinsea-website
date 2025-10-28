@@ -1,9 +1,27 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { FileText } from "lucide-react";
+import SEO from "../../components/SEO/SEO";
+import { SITE_NAME, resolveCanonical } from "../../config/seo";
 
 export default function Terms() {
+  const structuredData = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "LegalService",
+    name: `${SITE_NAME} Terms of Service`,
+    url: resolveCanonical("/terms"),
+    description: "Coinsea terms of use explaining user responsibilities, licensing, and legal agreements for the website.",
+  }), []);
+
   return (
-    <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
+    <>
+      <SEO
+        title={`${SITE_NAME} Terms of Service`}
+        description="Read the Coinsea Terms of Service to understand your responsibilities, permitted use, and legal rights."
+        canonical="/terms"
+        openGraph={{ type: "article" }}
+        structuredData={structuredData}
+      />
+      <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -225,6 +243,7 @@ export default function Terms() {
           </p>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

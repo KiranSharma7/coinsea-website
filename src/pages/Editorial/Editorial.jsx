@@ -1,9 +1,27 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { BookOpen, CheckCircle, Users, AlertCircle } from "lucide-react";
+import SEO from "../../components/SEO/SEO";
+import { SITE_NAME, resolveCanonical } from "../../config/seo";
 
 export default function Editorial() {
+  const structuredData = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${SITE_NAME} Editorial Policy`,
+    url: resolveCanonical("/editorial"),
+    description: "Coinsea editorial standards outlining sourcing, verification, corrections, and conflict-of-interest policies.",
+  }), []);
+
   return (
-    <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
+    <>
+      <SEO
+        title={`${SITE_NAME} Editorial Policy`}
+        description="Review Coinsea's editorial principles, fact-checking process, and conflict-of-interest guidelines."
+        canonical="/editorial"
+        openGraph={{ type: "article" }}
+        structuredData={structuredData}
+      />
+      <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -259,6 +277,7 @@ export default function Editorial() {
           </p>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

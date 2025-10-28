@@ -1,9 +1,27 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { AlertTriangle, Info, DollarSign, Shield } from "lucide-react";
+import SEO from "../../components/SEO/SEO";
+import { SITE_NAME, resolveCanonical } from "../../config/seo";
 
 export default function Disclaimer() {
+  const structuredData = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${SITE_NAME} Investment Disclaimer`,
+    url: resolveCanonical("/disclaimer"),
+    description: "Understand the investment risks, limitations, and liability terms that govern Coinsea's cryptocurrency coverage.",
+  }), []);
+
   return (
-    <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
+    <>
+      <SEO
+        title={`${SITE_NAME} Disclaimer`}
+        description="Review Coinsea's investment disclaimer, risk disclosures, and editorial limitations before making trading decisions."
+        canonical="/disclaimer"
+        openGraph={{ type: "article" }}
+        structuredData={structuredData}
+      />
+      <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -185,6 +203,7 @@ export default function Disclaimer() {
           </p>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Mail, MessageSquare, Phone, MapPin, Send } from "lucide-react";
+import SEO from "../../components/SEO/SEO";
+import { SITE_NAME, resolveCanonical } from "../../config/seo";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -58,8 +60,24 @@ export default function Contact() {
     }, 5000);
   };
 
+  const structuredData = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    name: `${SITE_NAME} Contact`,
+    url: resolveCanonical("/contact"),
+    description: "Get in touch with Coinsea's editorial, partnerships, and support teams.",
+  }), []);
+
   return (
-    <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
+    <>
+      <SEO
+        title={`Contact ${SITE_NAME}`}
+        description="Contact Coinsea for press inquiries, advertising opportunities, partnership proposals, or reader support."
+        canonical="/contact"
+        openGraph={{ type: "website" }}
+        structuredData={structuredData}
+      />
+      <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -338,6 +356,7 @@ export default function Contact() {
           </div>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }

@@ -1,9 +1,27 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { Lock, Eye, Database, Share2 } from "lucide-react";
+import SEO from "../../components/SEO/SEO";
+import { SITE_NAME, resolveCanonical } from "../../config/seo";
 
 export default function Privacy() {
+  const structuredData = useMemo(() => ({
+    "@context": "https://schema.org",
+    "@type": "PrivacyPolicy",
+    name: `${SITE_NAME} Privacy Policy`,
+    url: resolveCanonical("/privacy"),
+    description: "Coinsea privacy policy covering personal data handling, cookies, and user rights.",
+  }), []);
+
   return (
-    <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
+    <>
+      <SEO
+        title={`${SITE_NAME} Privacy Policy`}
+        description="Learn how Coinsea collects, stores, and protects your personal data across our cryptocurrency products."
+        canonical="/privacy"
+        openGraph={{ type: "article" }}
+        structuredData={structuredData}
+      />
+      <main style={{ backgroundColor: "var(--color-background)", minHeight: "calc(100vh - 200px)" }}>
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-12 text-center">
@@ -275,6 +293,7 @@ export default function Privacy() {
           </p>
         </div>
       </div>
-    </main>
+      </main>
+    </>
   );
 }
