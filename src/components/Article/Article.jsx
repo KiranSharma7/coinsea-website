@@ -38,9 +38,6 @@ export default function Article() {
     queryFn: () => getPosts(1),
   });
 
-  if (articleLoading) return <ArticlePageSkeleton />;
-  if (articleError) return <p className="p-6 text-center text-red-500">Error loading article</p>;
-
   const article = articleData?.article || articleData || {};
   const relatedArticles = postsData?.articles?.slice(0, 3) || []; // 3 related articles
   const articleCategory = resolveCategory(article.category, 1);
@@ -95,6 +92,9 @@ export default function Article() {
     }
     return entries;
   }, [article.publishedAt, article.updatedAt, article.author, articleCategory]);
+
+  if (articleLoading) return <ArticlePageSkeleton />;
+  if (articleError) return <p className="p-6 text-center text-red-500">Error loading article</p>;
 
   return (
     <>

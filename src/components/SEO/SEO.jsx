@@ -10,8 +10,18 @@ function createOrUpdateMeta(name, content, { property } = {}) {
     return;
   }
 
-  const selector = property ? `meta[${MANAGED_SELECTOR}][property='${property}']` : `meta[${MANAGED_SELECTOR}][name='${name}']`;
-  let meta = document.head.querySelector(selector);
+  const managedSelector = property ? `meta[${MANAGED_SELECTOR}][property='${property}']` : `meta[${MANAGED_SELECTOR}][name='${name}']`;
+  let meta = document.head.querySelector(managedSelector);
+
+  if (!meta) {
+    const fallbackSelector = property ? `meta[property='${property}']` : name ? `meta[name='${name}']` : null;
+    if (fallbackSelector) {
+      meta = document.head.querySelector(fallbackSelector);
+    }
+    if (meta) {
+      meta.setAttribute(MANAGED_SELECTOR, "true");
+    }
+  }
 
   if (!meta) {
     meta = document.createElement("meta");
@@ -43,11 +53,19 @@ function appendCanonical(url) {
     return;
   }
 
-  const link = document.createElement("link");
+  let link = document.head.querySelector(`link[${MANAGED_SELECTOR}][rel='canonical']`);
+  if (!link) {
+    link = document.head.querySelector("link[rel='canonical']");
+  }
+
+  if (!link) {
+    link = document.createElement("link");
+    document.head.appendChild(link);
+  }
+
   link.setAttribute(MANAGED_SELECTOR, "true");
   link.setAttribute("rel", "canonical");
   link.setAttribute("href", url);
-  document.head.appendChild(link);
 }
 
 function appendStructuredData(structuredData) {
