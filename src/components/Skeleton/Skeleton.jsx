@@ -49,24 +49,6 @@ export function ArticleCardSkeleton() {
   );
 }
 
-// Crypto Card Skeleton (for MarketOverview)
-export function CryptoCardSkeleton() {
-  return (
-    <div className="flex items-center justify-between p-4">
-      <div className="flex items-center gap-3">
-        <Skeleton circle width="40px" height="40px" />
-        <div>
-          <Skeleton width="80px" height="1rem" className="mb-2" />
-          <Skeleton width="50px" height="0.875rem" />
-        </div>
-      </div>
-      <div className="text-right">
-        <Skeleton width="100px" height="1rem" className="mb-2 ml-auto" />
-        <Skeleton width="60px" height="0.875rem" className="ml-auto" />
-      </div>
-    </div>
-  );
-}
 
 // Table Row Skeleton
 export function TableRowSkeleton() {

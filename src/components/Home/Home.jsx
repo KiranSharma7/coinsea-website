@@ -2,7 +2,6 @@ import React, { useMemo } from "react";
 import FeaturedRail from "../FeaturedRail/FeaturedRail";
 import SectionSeparator from "../SectionSeparator/SectionSeparator";
 import HeroTrending from "../HeroTrending/HeroTrending";
-import MarketOverview from "../MarketOverview/MarketOverview";
 import CryptoComparison from "../CryptoComparison/CryptoComparison";
 import LatestNews from "../LatestNews/LatestNews";
 import Altcoins from "../Altcoins/Altcoins";
@@ -42,8 +41,6 @@ export default function Home() {
           <FeaturedRail />
           <SectionSeparator />
           <HeroTrending />
-          <SectionSeparator />
-          <MarketOverview />
           <SectionSeparator />
           <LatestNews />
           <SectionSeparator />
