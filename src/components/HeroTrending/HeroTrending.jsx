@@ -8,8 +8,8 @@ import { HeroTrendingSkeleton } from "../Skeleton/Skeleton";
 
 export default function HeroTrending() {
   const { data, isLoading, error } = useQuery({
-    queryKey: ["posts-hero"],
-    queryFn: () => getPosts(1),
+    queryKey: ["posts", { page: 1, limit: 35 }],
+    queryFn: () => getPosts(1, 35),
   });
 
   if (isLoading) {
@@ -24,10 +24,10 @@ export default function HeroTrending() {
 
   if (error) return <p className="p-6 text-center text-red-500">Error loading articles</p>;
 
-  const articles = data?.articles || [];
-  const heroArticle = articles[4] || {}; // Main hero article
-  const subArticles = articles.slice(5, 7); // 2 sub articles
-  const trendingArticles = articles.slice(7, 11); // 4 trending articles
+  const allArticles = data?.articles || [];
+  const heroArticle = allArticles[16] || {}; // Main hero article
+  const subArticles = allArticles.slice(17, 19); // 2 sub articles
+  const trendingArticles = allArticles.slice(19, 23); // 4 trending articles
 
   return (
     <section>

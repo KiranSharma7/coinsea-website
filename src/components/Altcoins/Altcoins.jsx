@@ -7,8 +7,8 @@ import { AltcoinsSkeleton } from "../Skeleton/Skeleton";
 
 export default function Altcoins() {
   const { data, isLoading, error } = useQuery({
-    queryKey: ["posts-altcoins"],
-    queryFn: () => getPosts(1),
+    queryKey: ["posts", { page: 1, limit: 35 }],
+    queryFn: () => getPosts(1, 35),
   });
 
   if (isLoading) {
@@ -26,9 +26,9 @@ export default function Altcoins() {
 
   if (error) return <p className="p-6 text-center text-red-500">Error loading altcoins</p>;
 
-  const articles = data?.articles || [];
-  const heroArticle = articles[23] || {}; // Main altcoin article
-  const supportingArticles = articles.slice(24, 27); // 3 supporting articles
+  const allArticles = data?.articles || [];
+  const heroArticle = allArticles[23] || {}; // Main altcoin article
+  const supportingArticles = allArticles.slice(24, 27); // 3 supporting articles
 
   return (
     <section className="py-8 sm:py-10">

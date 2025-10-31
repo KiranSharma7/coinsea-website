@@ -8,8 +8,8 @@ import { BlogCardSkeleton, GridSkeleton } from "../Skeleton/Skeleton";
 
 export default function LatestNews() {
   const { data, isLoading, error } = useQuery({
-    queryKey: ["posts-latest"],
-    queryFn: () => getPosts(1),
+    queryKey: ["posts", { page: 1, limit: 35 }],
+    queryFn: () => getPosts(1, 35),
   });
 
   if (isLoading) {
@@ -39,8 +39,9 @@ export default function LatestNews() {
 
   if (error) return <p className="p-6 text-center text-red-500">Error loading latest news</p>;
 
-  const articles = data?.articles || [];
-  const latestArticles = articles.slice(11, 23); // 12 articles for the grid
+  const allArticles = data?.articles || [];
+  // Try to get 12 articles, but adapt based on available data
+  const articles = allArticles.slice(4, 16); // Articles 5-16 (12 articles)
 
   return (
     <section>
@@ -62,7 +63,7 @@ export default function LatestNews() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {latestArticles.map((article, index) => (
+          {articles.map((article, index) => (
             <Link
               key={article._id || index}
               to={`/article/${article.slug}`}

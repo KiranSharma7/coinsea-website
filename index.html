@@ -21,6 +21,20 @@
     <!-- Fonts: Grotesque (Space Grotesk), Neo-grotesque (Inter) for headings, Figtree for body -->
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Prevent flash of wrong theme (FOUT) -->
+    <script>
+      (function() {
+        try {
+          const savedTheme = localStorage.getItem('coinsae-theme');
+          const theme = savedTheme ||
+            (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          // Fallback to light theme if localStorage is blocked
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

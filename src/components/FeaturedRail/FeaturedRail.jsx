@@ -7,8 +7,8 @@ import { FeaturedRailSkeleton } from "../Skeleton/Skeleton";
 
 export default function FeaturedRail() {
   const { data, isLoading, error } = useQuery({
-    queryKey: ["posts-featured"],
-    queryFn: () => getPosts(1),
+    queryKey: ["posts", { page: 1, limit: 35 }],
+    queryFn: () => getPosts(1, 35),
   });
 
   if (isLoading) {
@@ -28,8 +28,8 @@ export default function FeaturedRail() {
 
   if (error) return <p className="p-6 text-center text-red-500">Error loading featured articles</p>;
 
-  const articles = data?.articles || [];
-  const displayArticles = articles.slice(0, 4);
+  const allArticles = data?.articles || [];
+  const articles = allArticles.slice(0, 4); // First 4 articles
 
   return (
     <section>
@@ -39,7 +39,7 @@ export default function FeaturedRail() {
             Featured
           </h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {displayArticles.map((post, index) => (
+            {articles.map((post, index) => (
               <Link
                 key={post._id || index}
                 to={`/article/${post.slug}`}

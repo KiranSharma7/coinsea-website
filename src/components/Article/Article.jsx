@@ -34,12 +34,13 @@ export default function Article() {
   });
 
   const { data: postsData } = useQuery({
-    queryKey: ["posts-related"],
-    queryFn: () => getPosts(1),
+    queryKey: ["posts", { page: 1, limit: 35 }],
+    queryFn: () => getPosts(1, 35),
   });
 
   const article = articleData?.article || articleData || {};
-  const relatedArticles = postsData?.articles?.slice(0, 3) || []; // 3 related articles
+  const allRelatedArticles = postsData?.articles || [];
+  const relatedArticles = allRelatedArticles.slice(0, 3); // First 3 articles for related
   const articleCategory = resolveCategory(article.category, 1);
 
   const articleDescription = article.excerpt || article.description || "In-depth cryptocurrency reporting and analysis from coinsae.";
