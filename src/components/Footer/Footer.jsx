@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Twitter, Youtube, Linkedin, Rss } from "lucide-react";
+import { Mail, MessageSquare } from "lucide-react";
 
 export default function Footer() {
   useEffect(() => {
@@ -96,22 +96,19 @@ export default function Footer() {
           </div>
           <div>
             <h4 className="mb-3 text-sm font-semibold" style={{ fontFamily: "'Inter','Space Grotesk',system-ui,sans-serif" }}>
-              Follow
+              Get in Touch
             </h4>
-            <div className="flex items-center gap-3">
-              <Link to="#" aria-label="Twitter" className="inline-flex h-9 w-9 items-center justify-center rounded-md border shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}>
-                <Twitter className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
-              </Link>
-              <Link to="#" aria-label="YouTube" className="inline-flex h-9 w-9 items-center justify-center rounded-md border shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}>
-                <Youtube className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
-              </Link>
-              <Link to="#" aria-label="LinkedIn" className="inline-flex h-9 w-9 items-center justify-center rounded-md border shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}>
-                <Linkedin className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
-              </Link>
-              <Link to="#" aria-label="RSS" className="inline-flex h-9 w-9 items-center justify-center rounded-md border shadow-sm transition-colors" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-card-alt)" }}>
-                <Rss className="h-4 w-4" style={{ color: "var(--color-primary)" }} />
-              </Link>
-            </div>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:opacity-90 hover:shadow-lg"
+              style={{ backgroundColor: "var(--color-primary)" }}
+            >
+              <Mail className="h-4 w-4" />
+              Contact Us
+            </Link>
+            <p className="mt-3 text-xs leading-relaxed" style={{ color: "var(--color-text-secondary)" }}>
+              Have questions or feedback? We'd love to hear from you.
+            </p>
           </div>
         </div>
 
