@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Mail, MessageSquare, Phone, MapPin, Send } from "lucide-react";
 import SEO from "../../components/SEO/SEO";
 import { SITE_NAME, resolveCanonical } from "../../config/seo";
+import { submitContactForm } from "../../../api/client";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -12,13 +13,14 @@ export default function Contact() {
   });
 
   const [formStatus, setFormStatus] = useState({ type: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     // Basic validation
@@ -40,24 +42,39 @@ export default function Contact() {
       return;
     }
 
-    // Simulate form submission (replace with actual API call)
-    setFormStatus({
-      type: "success",
-      message: "Thank you for contacting us! We'll get back to you within 24-48 hours.",
-    });
+    // Submit form to backend API
+    setIsSubmitting(true);
+    setFormStatus({ type: "", message: "" });
 
-    // Reset form
-    setFormData({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
+    try {
+      const response = await submitContactForm(formData);
 
-    // Clear success message after 5 seconds
-    setTimeout(() => {
-      setFormStatus({ type: "", message: "" });
-    }, 5000);
+      setFormStatus({
+        type: "success",
+        message: "Thank you for contacting us! We'll get back to you within 24-48 hours.",
+      });
+
+      // Reset form
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+
+      // Clear success message after 5 seconds
+      setTimeout(() => {
+        setFormStatus({ type: "", message: "" });
+      }, 5000);
+    } catch (error) {
+      console.error("Error submitting contact form:", error);
+      setFormStatus({
+        type: "error",
+        message: "Failed to send your message. Please try again later or email us directly.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const structuredData = useMemo(() => ({
@@ -298,11 +315,12 @@ export default function Contact() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold text-white transition-colors hover:opacity-90"
+                    disabled={isSubmitting}
+                    className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg px-6 py-3 font-semibold text-white transition-colors hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                     style={{ backgroundColor: "var(--color-primary)" }}
                   >
                     <Send className="h-5 w-5" />
-                    Send Message
+                    {isSubmitting ? "Sending..." : "Send Message"}
                   </button>
                 </form>
 

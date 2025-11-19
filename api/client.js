@@ -36,3 +36,24 @@ export async function getArticle(slug) {
   const data = await res.json();
   return data;
 }
+
+export async function submitContactForm(formData) {
+  const CONTACT_API_URL = `https://api.coinsae.com/api/v1/contact${SITE_URL}`;
+
+  const res = await fetch(CONTACT_API_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': API_KEY
+    },
+    body: JSON.stringify(formData)
+  });
+
+  if (!res.ok) {
+    const error = await res.json();
+    throw new Error(error.message || `Error ${res.status}`);
+  }
+
+  const data = await res.json();
+  return data;
+}
