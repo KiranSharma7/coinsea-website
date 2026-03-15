@@ -84,6 +84,11 @@ export default function LatestNews() {
                   </span>
                   <span className="text-[10px]" style={{ color: "var(--color-text-secondary)" }}>{article.publishedAt || `${index + 1}h ago`}</span>
                 </div>
+                {article.isAggregated && article.source && (
+                  <span className="text-[10px] font-medium" style={{ color: "var(--color-text-secondary)" }}>
+                    Source: {article.source}
+                  </span>
+                )}
                 <h3 className="line-clamp-3 font-medium transition-colors group-hover:!text-[var(--color-heading-hover)]" style={{ fontSize: "18px", lineHeight: "24px", color: "var(--color-text)" }}>
                   {article.title}
                 </h3>

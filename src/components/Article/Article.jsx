@@ -225,6 +225,33 @@ export default function Article() {
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
             <div className="grid gap-12 lg:grid-cols-[1.85fr_1fr]">
               <article className="prose prose-lg max-w-none space-y-8 text-base leading-relaxed sm:text-lg" style={{ color: "var(--color-text-secondary)" }}>
+                {article.isAggregated && article.source && (
+                  <div
+                    className="flex items-center gap-2 rounded-lg border px-4 py-3 text-sm"
+                    style={{
+                      borderColor: "var(--color-border)",
+                      backgroundColor: "var(--color-card-alt)",
+                      color: "var(--color-text-secondary)",
+                    }}
+                  >
+                    <span>This article was originally published by</span>
+                    {article.sourceUrl ? (
+                      <a
+                        href={article.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold underline"
+                        style={{ color: "var(--color-heading-hover)" }}
+                      >
+                        {article.source}
+                      </a>
+                    ) : (
+                      <span className="font-semibold" style={{ color: "var(--color-heading-hover)" }}>
+                        {article.source}
+                      </span>
+                    )}
+                  </div>
+                )}
                 {article.excerpt && (
                   <p className="text-xl font-medium leading-relaxed" style={{ color: "var(--color-text)" }}>{article.excerpt}</p>
                 )}
